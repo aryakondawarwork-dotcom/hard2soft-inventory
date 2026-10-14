@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: hard2soft-inventory
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: GOOGLE_SPREADSHEET_ID
+        value: 1odFVMNJ1C6JDqHdfAguTPpx_HZL3WAMuC_CAkW7NaTA
+      - key: GOOGLE_SERVICE_ACCOUNT_CREDENTIALS
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

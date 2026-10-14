@@ -1,0 +1,5749 @@
+{
+  "DASHBOARD ": {
+    "range": "B3:O32",
+    "totalRows": 30,
+    "headerCandidates": [
+      [
+        null,
+        null,
+        "HARD2SOFT INVENTORY DASHBOARD"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Last Updated"
+      ],
+      [
+        null,
+        null,
+        "Real- time overview of inventory, production & sales.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "31-Jul-2026",
+        "09:00A.M."
+      ],
+      [],
+      []
+    ],
+    "firstRows": [
+      [
+        null,
+        null,
+        "HARD2SOFT INVENTORY DASHBOARD"
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "Last Updated"
+      ],
+      [
+        null,
+        null,
+        "Real- time overview of inventory, production & sales.",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "31-Jul-2026",
+        "09:00A.M."
+      ],
+      [],
+      [],
+      [
+        "FINISHED GOODS STOCK",
+        null,
+        null,
+        "MANUFACTURED TODAY",
+        null,
+        null,
+        null,
+        "SOLD TODAY",
+        null,
+        null,
+        null,
+        "TOTAL INVENTORY VALUE"
+      ],
+      [
+        " 59 UNITS",
+        null,
+        null,
+        " UNITS",
+        null,
+        null,
+        null,
+        "0 UNITS"
+      ],
+      [],
+      [
+        "Current available stock (31 JULY 2026)",
+        null,
+        null,
+        "Total units manufactured",
+        null,
+        null,
+        null,
+        "Total units shipped",
+        null,
+        null,
+        null,
+        "Raw materials + Finished Goods"
+      ],
+      [],
+      [],
+      [
+        "RAW MATERIAL STATUS",
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "THIS MONTH SUMMARY (JUL -2026)"
+      ],
+      [
+        "#",
+        "RAW MATERIAL",
+        "UNIT",
+        "IN STOCK (31 JULY 2026)",
+        "MINIMUM STOCK",
+        "STATUS",
+        "DAYS REMAINING",
+        null,
+        "Total Manufactured",
+        null,
+        null,
+        null,
+        " units"
+      ],
+      [
+        "1",
+        "ANTI-SCALANT BALLS",
+        "KG",
+        null,
+        "25",
+        "REORDER",
+        "-",
+        null,
+        "Total Sold",
+        null,
+        null,
+        null,
+        " units"
+      ],
+      [
+        "2",
+        "POLYPHOSPHATE",
+        "KG",
+        null,
+        "50",
+        "REORDER",
+        "-",
+        null,
+        "Raw Material Consumed",
+        null,
+        null,
+        null,
+        " kg/pcs"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 3,
+        "cells": {
+          "D": {
+            "v": "HARD2SOFT INVENTORY DASHBOARD",
+            "w": "HARD2SOFT INVENTORY DASHBOARD",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 4,
+        "cells": {
+          "N": {
+            "v": "Last Updated",
+            "w": "Last Updated",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 5,
+        "cells": {
+          "D": {
+            "v": "Real- time overview of inventory, production & sales.",
+            "w": "Real- time overview of inventory, production & sales.",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "2026-07-30T18:29:50.000Z",
+            "w": "31-Jul-2026",
+            "t": "d",
+            "f": null
+          },
+          "O": {
+            "v": "09:00A.M.",
+            "w": "09:00A.M.",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "B": {
+            "v": "FINISHED GOODS STOCK",
+            "w": "FINISHED GOODS STOCK",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "MANUFACTURED TODAY",
+            "w": "MANUFACTURED TODAY",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "SOLD TODAY",
+            "w": "SOLD TODAY",
+            "t": "s",
+            "f": null
+          },
+          "M": {
+            "v": "TOTAL INVENTORY VALUE",
+            "w": "TOTAL INVENTORY VALUE",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "B": {
+            "v": " 59 UNITS",
+            "w": " 59 UNITS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": " UNITS",
+            "w": " UNITS",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "0 UNITS",
+            "w": "0 UNITS",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "B": {
+            "v": "Current available stock (31 JULY 2026)",
+            "w": "Current available stock (31 JULY 2026)",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "Total units manufactured",
+            "w": "Total units manufactured",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "Total units shipped",
+            "w": "Total units shipped",
+            "t": "s",
+            "f": null
+          },
+          "M": {
+            "v": "Raw materials + Finished Goods",
+            "w": "Raw materials + Finished Goods",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "B": {
+            "v": "RAW MATERIAL STATUS",
+            "w": "RAW MATERIAL STATUS",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "THIS MONTH SUMMARY (JUL -2026)",
+            "w": "THIS MONTH SUMMARY (JUL -2026)",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 15,
+        "cells": {
+          "B": {
+            "v": "#",
+            "w": "#",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "RAW MATERIAL",
+            "w": "RAW MATERIAL",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "UNIT",
+            "w": "UNIT",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "IN STOCK (31 JULY 2026)",
+            "w": "IN STOCK (31 JULY 2026)",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "MINIMUM STOCK",
+            "w": "MINIMUM STOCK",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "STATUS",
+            "w": "STATUS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "DAYS REMAINING",
+            "w": "DAYS REMAINING",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "Total Manufactured",
+            "w": "Total Manufactured",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": " units",
+            "w": " units",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 16,
+        "cells": {
+          "B": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "C": {
+            "v": "ANTI-SCALANT BALLS",
+            "w": "ANTI-SCALANT BALLS",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 25,
+            "w": "25",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "REORDER",
+            "w": "REORDER",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "Total Sold",
+            "w": "Total Sold",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": " units",
+            "w": " units",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 17,
+        "cells": {
+          "B": {
+            "v": 2,
+            "w": "2",
+            "t": "n",
+            "f": null
+          },
+          "C": {
+            "v": "POLYPHOSPHATE",
+            "w": "POLYPHOSPHATE",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 50,
+            "w": "50",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "REORDER",
+            "w": "REORDER",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "Raw Material Consumed",
+            "w": "Raw Material Consumed",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": " kg/pcs",
+            "w": " kg/pcs",
+            "t": "s",
+            "f": null
+          }
+        }
+      }
+    ]
+  },
+  "SALES AND DISPATCH ": {
+    "range": "C3:Z116",
+    "totalRows": 114,
+    "headerCandidates": [
+      [
+        "NOTE:",
+        "SMALL COURIER BAG COST RS 5 AND BIG COST RS10"
+      ],
+      [],
+      [],
+      [
+        null,
+        "ORDER NO. ",
+        "DATE",
+        "ORDER ID",
+        "CHANNEL",
+        "CUSTOMER NAME",
+        "STATE",
+        "QTY",
+        "SMALL BAGS",
+        "BIG BAGS",
+        "STATUS",
+        "DISPATCHED",
+        "COURIER PARTNER",
+        "TOTAL AMOUNT ",
+        "TAXABLE AMOUNT",
+        "IGST ",
+        "CGST",
+        "SGST",
+        "PAYMENT TYPE",
+        "GST NO. ",
+        "PHONE NUMBER",
+        "EMAIL ID ",
+        "FEEDBACK",
+        "REMARKS"
+      ],
+      [
+        null,
+        "368",
+        "01.08.2026",
+        "#1341",
+        "SHOPIFY ",
+        "SURESH KUMAR",
+        "TAMIL NADU",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3699",
+        "3135",
+        "564.3",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "9894112373",
+        "sstreaders41@gmail.com"
+      ]
+    ],
+    "firstRows": [
+      [
+        "NOTE:",
+        "SMALL COURIER BAG COST RS 5 AND BIG COST RS10"
+      ],
+      [],
+      [],
+      [
+        null,
+        "ORDER NO. ",
+        "DATE",
+        "ORDER ID",
+        "CHANNEL",
+        "CUSTOMER NAME",
+        "STATE",
+        "QTY",
+        "SMALL BAGS",
+        "BIG BAGS",
+        "STATUS",
+        "DISPATCHED",
+        "COURIER PARTNER",
+        "TOTAL AMOUNT ",
+        "TAXABLE AMOUNT",
+        "IGST ",
+        "CGST",
+        "SGST",
+        "PAYMENT TYPE",
+        "GST NO. ",
+        "PHONE NUMBER",
+        "EMAIL ID ",
+        "FEEDBACK",
+        "REMARKS"
+      ],
+      [
+        null,
+        "368",
+        "01.08.2026",
+        "#1341",
+        "SHOPIFY ",
+        "SURESH KUMAR",
+        "TAMIL NADU",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3699",
+        "3135",
+        "564.3",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "9894112373",
+        "sstreaders41@gmail.com"
+      ],
+      [
+        null,
+        "369",
+        "01.08.2026",
+        "#1342",
+        "SHOPIFY ",
+        "RATTAN",
+        "DELHI",
+        "1",
+        "1",
+        "0",
+        "DELIVERED ",
+        "YES",
+        "DELHIVERY",
+        "3699.1",
+        "3135",
+        "564.3",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "9625689772",
+        "rattan@gmail.com",
+        "No Feedback"
+      ],
+      [
+        null,
+        "370",
+        "01.08.2026",
+        "#1343",
+        "SHOPIFY ",
+        "TANMOY HATI",
+        "WEST BENGAL",
+        "3",
+        "0",
+        "1",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "10297.4",
+        "8727",
+        "1570.86",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "8346891579",
+        "tanmoyhati55@gmail.com"
+      ],
+      [
+        null,
+        "371",
+        "01.08.2026",
+        "#1344",
+        "SHOPIFY ",
+        "NIKHIL SACHDEV",
+        "DELHI",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3699.1",
+        "3135",
+        "564.3",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "9811801769",
+        "mailto:nikdev@yahoo.com"
+      ],
+      [
+        null,
+        "372",
+        "02.08.2026",
+        "#1345",
+        "SHOPIFY ",
+        "NARS SL",
+        "BANGALORE",
+        "2",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "6988.2",
+        "5922",
+        "1065.96",
+        "0",
+        "0",
+        "PREPAID",
+        "-",
+        "9108881801",
+        "nars1802@icloud.com"
+      ],
+      [
+        null,
+        "373",
+        "02.08.2026",
+        "#1346",
+        "SHOPIFY ",
+        "ABHIJIT GHATAK",
+        "WEST BENGAL",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3599",
+        "3050",
+        "549",
+        "0",
+        "0",
+        "PREPAID",
+        "-",
+        "9830024605",
+        "abeghatak@yahoo.com"
+      ],
+      [
+        null,
+        "374",
+        "03.08.2026",
+        "#1347",
+        "SHOPIFY ",
+        "NEEPU CHARAN DUTTA",
+        "ASSAM",
+        "1",
+        "1",
+        "0",
+        "RETURNED",
+        "YES",
+        "DELHIVERY",
+        "3699.1",
+        "3135",
+        "564.3",
+        "0",
+        "0",
+        "COD",
+        "-",
+        "8135993494",
+        "mailto:deepamoni.saikia.dutta@gmail.com"
+      ],
+      [
+        null,
+        "375",
+        "03.08.2026",
+        "#1348",
+        "SHOPIFY ",
+        "RAMESH CHANDRA MALI",
+        "RAJASTHAN",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3549.1",
+        "3008",
+        "541.44",
+        "0",
+        "0",
+        "PREPAID",
+        "-",
+        "9414542464",
+        "rm18881@gmail.com"
+      ],
+      [
+        null,
+        "376",
+        "03.08.2026",
+        "406-4368958-1341963",
+        "AMAZON",
+        "BABASAHEB THOMBRE",
+        "MAHARASHTRA",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3599",
+        "3050",
+        "0",
+        "274.5",
+        "274.5",
+        "PREPAID"
+      ],
+      [
+        null,
+        "377",
+        "04.08.2026",
+        "407-6688075-5383567",
+        "AMAZON",
+        "SHAI YASMIN",
+        "ANDHRA PRADESH",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3599",
+        "3050",
+        "549",
+        "0",
+        "0",
+        "PREPAID",
+        "-"
+      ],
+      [
+        null,
+        "378",
+        "04.08.2026",
+        "408-6362142-1479535",
+        "AMAZON",
+        "TINU DEVRAJ ",
+        "KERALA",
+        "1",
+        "1",
+        "0",
+        "DELIVERED",
+        "YES",
+        "DELHIVERY",
+        "3599",
+        "3050",
+        "549",
+        "0",
+        "0",
+        "PREPAID",
+        "-"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 3,
+        "cells": {
+          "C": {
+            "v": "NOTE:",
+            "w": "NOTE:",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "SMALL COURIER BAG COST RS 5 AND BIG COST RS10",
+            "w": "SMALL COURIER BAG COST RS 5 AND BIG COST RS10",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 6,
+        "cells": {
+          "D": {
+            "v": "ORDER NO. ",
+            "w": "ORDER NO. ",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "DATE",
+            "w": "DATE",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "ORDER ID",
+            "w": "ORDER ID",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "CHANNEL",
+            "w": "CHANNEL",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "CUSTOMER NAME",
+            "w": "CUSTOMER NAME",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "STATE",
+            "w": "STATE",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "QTY",
+            "w": "QTY",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": "SMALL BAGS",
+            "w": "SMALL BAGS",
+            "t": "s",
+            "f": null
+          },
+          "L": {
+            "v": "BIG BAGS",
+            "w": "BIG BAGS",
+            "t": "s",
+            "f": null
+          },
+          "M": {
+            "v": "STATUS",
+            "w": "STATUS",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "DISPATCHED",
+            "w": "DISPATCHED",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "COURIER PARTNER",
+            "w": "COURIER PARTNER",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": "TOTAL AMOUNT ",
+            "w": "TOTAL AMOUNT ",
+            "t": "s",
+            "f": null
+          },
+          "Q": {
+            "v": "TAXABLE AMOUNT",
+            "w": "TAXABLE AMOUNT",
+            "t": "s",
+            "f": null
+          },
+          "R": {
+            "v": "IGST ",
+            "w": "IGST ",
+            "t": "s",
+            "f": null
+          },
+          "S": {
+            "v": "CGST",
+            "w": "CGST",
+            "t": "s",
+            "f": null
+          },
+          "T": {
+            "v": "SGST",
+            "w": "SGST",
+            "t": "s",
+            "f": null
+          },
+          "U": {
+            "v": "PAYMENT TYPE",
+            "w": "PAYMENT TYPE",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "GST NO. ",
+            "w": "GST NO. ",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": "PHONE NUMBER",
+            "w": "PHONE NUMBER",
+            "t": "s",
+            "f": null
+          },
+          "X": {
+            "v": "EMAIL ID ",
+            "w": "EMAIL ID ",
+            "t": "s",
+            "f": null
+          },
+          "Y": {
+            "v": "FEEDBACK",
+            "w": "FEEDBACK",
+            "t": "s",
+            "f": null
+          },
+          "Z": {
+            "v": "REMARKS",
+            "w": "REMARKS",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 7,
+        "cells": {
+          "D": {
+            "v": 368,
+            "w": "368",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "01.08.2026",
+            "w": "01.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1341",
+            "w": "#1341",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "SURESH KUMAR",
+            "w": "SURESH KUMAR",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "TAMIL NADU",
+            "w": "TAMIL NADU",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3699,
+            "w": "3699",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3135,
+            "w": "3135",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 564.3,
+            "w": "564.3",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "COD",
+            "w": "COD",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9894112373,
+            "w": "9894112373",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "sstreaders41@gmail.com",
+            "w": "sstreaders41@gmail.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "D": {
+            "v": 369,
+            "w": "369",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "01.08.2026",
+            "w": "01.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1342",
+            "w": "#1342",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "RATTAN",
+            "w": "RATTAN",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "DELHI",
+            "w": "DELHI",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED ",
+            "w": "DELIVERED ",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3699.1,
+            "w": "3699.1",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3135,
+            "w": "3135",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 564.3,
+            "w": "564.3",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "COD",
+            "w": "COD",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9625689772,
+            "w": "9625689772",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "rattan@gmail.com",
+            "w": "rattan@gmail.com",
+            "t": "s",
+            "f": null
+          },
+          "Y": {
+            "v": "No Feedback",
+            "w": "No Feedback",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "D": {
+            "v": 370,
+            "w": "370",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "01.08.2026",
+            "w": "01.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1343",
+            "w": "#1343",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "TANMOY HATI",
+            "w": "TANMOY HATI",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "WEST BENGAL",
+            "w": "WEST BENGAL",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 3,
+            "w": "3",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 10297.4,
+            "w": "10297.4",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 8727,
+            "w": "8727",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 1570.86,
+            "w": "1570.86",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "COD",
+            "w": "COD",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 8346891579,
+            "w": "8346891579",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "tanmoyhati55@gmail.com",
+            "w": "tanmoyhati55@gmail.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 10,
+        "cells": {
+          "D": {
+            "v": 371,
+            "w": "371",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "01.08.2026",
+            "w": "01.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1344",
+            "w": "#1344",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "NIKHIL SACHDEV",
+            "w": "NIKHIL SACHDEV",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "DELHI",
+            "w": "DELHI",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3699.1,
+            "w": "3699.1",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3135,
+            "w": "3135",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 564.3,
+            "w": "564.3",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "COD",
+            "w": "COD",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9811801769,
+            "w": "9811801769",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "mailto:nikdev@yahoo.com",
+            "w": "mailto:nikdev@yahoo.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "D": {
+            "v": 372,
+            "w": "372",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "02.08.2026",
+            "w": "02.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1345",
+            "w": "#1345",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "NARS SL",
+            "w": "NARS SL",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "BANGALORE",
+            "w": "BANGALORE",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 2,
+            "w": "2",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 6988.2,
+            "w": "6988.2",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 5922,
+            "w": "5922",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 1065.96,
+            "w": "1065.96",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "PREPAID",
+            "w": "PREPAID",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9108881801,
+            "w": "9108881801",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "nars1802@icloud.com",
+            "w": "nars1802@icloud.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 12,
+        "cells": {
+          "D": {
+            "v": 373,
+            "w": "373",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "02.08.2026",
+            "w": "02.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1346",
+            "w": "#1346",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "ABHIJIT GHATAK",
+            "w": "ABHIJIT GHATAK",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "WEST BENGAL",
+            "w": "WEST BENGAL",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3599,
+            "w": "3599",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3050,
+            "w": "3050",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 549,
+            "w": "549",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "PREPAID",
+            "w": "PREPAID",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9830024605,
+            "w": "9830024605",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "abeghatak@yahoo.com",
+            "w": "abeghatak@yahoo.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 13,
+        "cells": {
+          "D": {
+            "v": 374,
+            "w": "374",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "03.08.2026",
+            "w": "03.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1347",
+            "w": "#1347",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "NEEPU CHARAN DUTTA",
+            "w": "NEEPU CHARAN DUTTA",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "ASSAM",
+            "w": "ASSAM",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "RETURNED",
+            "w": "RETURNED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3699.1,
+            "w": "3699.1",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3135,
+            "w": "3135",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 564.3,
+            "w": "564.3",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "COD",
+            "w": "COD",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 8135993494,
+            "w": "8135993494",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "mailto:deepamoni.saikia.dutta@gmail.com",
+            "w": "mailto:deepamoni.saikia.dutta@gmail.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "D": {
+            "v": 375,
+            "w": "375",
+            "t": "n",
+            "f": null
+          },
+          "E": {
+            "v": "03.08.2026",
+            "w": "03.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "#1348",
+            "w": "#1348",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SHOPIFY ",
+            "w": "SHOPIFY ",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "RAMESH CHANDRA MALI",
+            "w": "RAMESH CHANDRA MALI",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "RAJASTHAN",
+            "w": "RAJASTHAN",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": "DELIVERED",
+            "w": "DELIVERED",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "YES",
+            "w": "YES",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "DELHIVERY",
+            "w": "DELHIVERY",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": 3549.1,
+            "w": "3549.1",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 3008,
+            "w": "3008",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 541.44,
+            "w": "541.44",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": "PREPAID",
+            "w": "PREPAID",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": 9414542464,
+            "w": "9414542464",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": "rm18881@gmail.com",
+            "w": "rm18881@gmail.com",
+            "t": "s",
+            "f": null
+          }
+        }
+      }
+    ]
+  },
+  "DAILY MANUFACTURING ": {
+    "range": "D4:X27",
+    "totalRows": 24,
+    "headerCandidates": [
+      [],
+      [],
+      [
+        "DATE",
+        "BATCH NO.",
+        "PRODUCT NAME",
+        "QTY MANUFACTURED",
+        "PLASTIC SLEEVES USED",
+        "MANUFACTURED BY",
+        "REMARK",
+        "RM001 (ANTI-SCALANT BALLS)",
+        "RM002 (POYPHOSPHATE)",
+        "RO003 (CLOTH BAG)",
+        "RMOO4 (WOVEN CLOTH)",
+        "RM005 (NON-WOVEN CLOTH)",
+        "RM006 (CABLE TIE)",
+        "RM007 (BLUE CONTAINOR)",
+        "RM008 (BIG CAP)",
+        "RM009 (SMALL CAP)",
+        "RM010 (STRING)",
+        "RM011(BROUCHER)",
+        "RM012 (PLASTIC SLEEVES)",
+        "RM013 (PACKAGING BOX)",
+        "RM014 (ROUND STICKER)"
+      ],
+      [
+        "03.08.2026",
+        "B001",
+        "HARD2SOFT",
+        "12",
+        "14",
+        "MAYURI",
+        null,
+        "6",
+        "6",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "24",
+        "12",
+        "12",
+        "12",
+        "14"
+      ],
+      [
+        "04.08.2026",
+        "B002",
+        "HARD2SOFT",
+        "18",
+        "20",
+        "MAYURI ",
+        null,
+        "9",
+        "9",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "36",
+        "18",
+        "18",
+        "18",
+        "20"
+      ]
+    ],
+    "firstRows": [
+      [],
+      [],
+      [
+        "DATE",
+        "BATCH NO.",
+        "PRODUCT NAME",
+        "QTY MANUFACTURED",
+        "PLASTIC SLEEVES USED",
+        "MANUFACTURED BY",
+        "REMARK",
+        "RM001 (ANTI-SCALANT BALLS)",
+        "RM002 (POYPHOSPHATE)",
+        "RO003 (CLOTH BAG)",
+        "RMOO4 (WOVEN CLOTH)",
+        "RM005 (NON-WOVEN CLOTH)",
+        "RM006 (CABLE TIE)",
+        "RM007 (BLUE CONTAINOR)",
+        "RM008 (BIG CAP)",
+        "RM009 (SMALL CAP)",
+        "RM010 (STRING)",
+        "RM011(BROUCHER)",
+        "RM012 (PLASTIC SLEEVES)",
+        "RM013 (PACKAGING BOX)",
+        "RM014 (ROUND STICKER)"
+      ],
+      [
+        "03.08.2026",
+        "B001",
+        "HARD2SOFT",
+        "12",
+        "14",
+        "MAYURI",
+        null,
+        "6",
+        "6",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "24",
+        "12",
+        "12",
+        "12",
+        "14"
+      ],
+      [
+        "04.08.2026",
+        "B002",
+        "HARD2SOFT",
+        "18",
+        "20",
+        "MAYURI ",
+        null,
+        "9",
+        "9",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "18",
+        "36",
+        "18",
+        "18",
+        "18",
+        "20"
+      ],
+      [
+        "05.08.2026",
+        "B003",
+        "HARD2SOFT",
+        "14",
+        "17",
+        "MAYURI ",
+        null,
+        "7",
+        "7",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "28",
+        "14",
+        "14",
+        "14",
+        "20"
+      ],
+      [
+        "06.08.2026",
+        "B004",
+        "HARD2SOFT ",
+        "14",
+        "17",
+        "MAYURI ",
+        null,
+        "7",
+        "7",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "28",
+        "14",
+        "14",
+        "14",
+        "20"
+      ],
+      [
+        "11.08.2026",
+        "RETURN BATCH",
+        "HARD2SOFT",
+        "13",
+        "20",
+        "MAYURI",
+        null,
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        null,
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "17.08.2026",
+        "B005",
+        "HARD2SOFT ",
+        "14",
+        "17",
+        "MAYURI ",
+        null,
+        "6.5",
+        "6.5",
+        "13",
+        "13",
+        "13",
+        "13",
+        "13",
+        "13",
+        "13",
+        "26",
+        "13",
+        "13",
+        "13",
+        "20"
+      ],
+      [
+        "18.08.2026",
+        "B006",
+        "HARD2SOFT ",
+        "12",
+        "15",
+        "MAYURI ",
+        null,
+        "7",
+        "7",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "14",
+        "28",
+        "14",
+        "14",
+        "14",
+        "20"
+      ],
+      [
+        "27.08.2026",
+        "B007",
+        "HARD2SOFT ",
+        "23",
+        "25",
+        "MAYURI ",
+        null,
+        "6",
+        "6",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "12",
+        "24",
+        "12",
+        "12",
+        "12",
+        "14"
+      ],
+      [
+        "28.08.2026",
+        "B008",
+        "HARD2SOFT ",
+        "16",
+        "18",
+        "MAYURI ",
+        null,
+        "9.6",
+        "6.4",
+        "23",
+        "23",
+        "23",
+        "23",
+        "23",
+        "23",
+        "23",
+        "46",
+        "23",
+        "23",
+        "23",
+        "25"
+      ],
+      [
+        "29.08.2026",
+        "B009",
+        "HARD2SOFT ",
+        "11",
+        "13",
+        "MAYURI ",
+        null,
+        "6.6",
+        "4.4",
+        "16",
+        "16",
+        "16",
+        "16",
+        "16",
+        "16",
+        "16",
+        "32",
+        "16",
+        "16",
+        "16",
+        "18"
+      ],
+      [
+        "02.09.2026",
+        "B010",
+        "HARD2SOFT ",
+        "10",
+        "13",
+        "MAYURI ",
+        null,
+        "6",
+        "4",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "22",
+        "11",
+        "11",
+        "11",
+        "13"
+      ],
+      [
+        "03.09.2026",
+        "B011",
+        "HARD2SOFT ",
+        "8",
+        "11",
+        "MAYURI ",
+        null,
+        "4.8",
+        "3.2",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "10",
+        "20",
+        "10",
+        "10",
+        "10",
+        "12"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 6,
+        "cells": {
+          "D": {
+            "v": "DATE",
+            "w": "DATE",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "BATCH NO.",
+            "w": "BATCH NO.",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "PRODUCT NAME",
+            "w": "PRODUCT NAME",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "QTY MANUFACTURED",
+            "w": "QTY MANUFACTURED",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "PLASTIC SLEEVES USED",
+            "w": "PLASTIC SLEEVES USED",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "MANUFACTURED BY",
+            "w": "MANUFACTURED BY",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "REMARK",
+            "w": "REMARK",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": "RM001 (ANTI-SCALANT BALLS)",
+            "w": "RM001 (ANTI-SCALANT BALLS)",
+            "t": "s",
+            "f": null
+          },
+          "L": {
+            "v": "RM002 (POYPHOSPHATE)",
+            "w": "RM002 (POYPHOSPHATE)",
+            "t": "s",
+            "f": null
+          },
+          "M": {
+            "v": "RO003 (CLOTH BAG)",
+            "w": "RO003 (CLOTH BAG)",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "RMOO4 (WOVEN CLOTH)",
+            "w": "RMOO4 (WOVEN CLOTH)",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RM005 (NON-WOVEN CLOTH)",
+            "w": "RM005 (NON-WOVEN CLOTH)",
+            "t": "s",
+            "f": null
+          },
+          "P": {
+            "v": "RM006 (CABLE TIE)",
+            "w": "RM006 (CABLE TIE)",
+            "t": "s",
+            "f": null
+          },
+          "Q": {
+            "v": "RM007 (BLUE CONTAINOR)",
+            "w": "RM007 (BLUE CONTAINOR)",
+            "t": "s",
+            "f": null
+          },
+          "R": {
+            "v": "RM008 (BIG CAP)",
+            "w": "RM008 (BIG CAP)",
+            "t": "s",
+            "f": null
+          },
+          "S": {
+            "v": "RM009 (SMALL CAP)",
+            "w": "RM009 (SMALL CAP)",
+            "t": "s",
+            "f": null
+          },
+          "T": {
+            "v": "RM010 (STRING)",
+            "w": "RM010 (STRING)",
+            "t": "s",
+            "f": null
+          },
+          "U": {
+            "v": "RM011(BROUCHER)",
+            "w": "RM011(BROUCHER)",
+            "t": "s",
+            "f": null
+          },
+          "V": {
+            "v": "RM012 (PLASTIC SLEEVES)",
+            "w": "RM012 (PLASTIC SLEEVES)",
+            "t": "s",
+            "f": null
+          },
+          "W": {
+            "v": "RM013 (PACKAGING BOX)",
+            "w": "RM013 (PACKAGING BOX)",
+            "t": "s",
+            "f": null
+          },
+          "X": {
+            "v": "RM014 (ROUND STICKER)",
+            "w": "RM014 (ROUND STICKER)",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 7,
+        "cells": {
+          "D": {
+            "v": "03.08.2026",
+            "w": "03.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B001",
+            "w": "B001",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT",
+            "w": "HARD2SOFT",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI",
+            "w": "MAYURI",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 6,
+            "w": "6",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 6,
+            "w": "6",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 24,
+            "w": "24",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "D": {
+            "v": "04.08.2026",
+            "w": "04.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B002",
+            "w": "B002",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT",
+            "w": "HARD2SOFT",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 9,
+            "w": "9",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 9,
+            "w": "9",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 36,
+            "w": "36",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "D": {
+            "v": "05.08.2026",
+            "w": "05.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B003",
+            "w": "B003",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT",
+            "w": "HARD2SOFT",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 17,
+            "w": "17",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 28,
+            "w": "28",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 10,
+        "cells": {
+          "D": {
+            "v": "06.08.2026",
+            "w": "06.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B004",
+            "w": "B004",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT ",
+            "w": "HARD2SOFT ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 17,
+            "w": "17",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 28,
+            "w": "28",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "D": {
+            "v": "11.08.2026",
+            "w": "11.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RETURN BATCH",
+            "w": "RETURN BATCH",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT",
+            "w": "HARD2SOFT",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI",
+            "w": "MAYURI",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 12,
+        "cells": {
+          "D": {
+            "v": "17.08.2026",
+            "w": "17.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B005",
+            "w": "B005",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT ",
+            "w": "HARD2SOFT ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 17,
+            "w": "17",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 6.5,
+            "w": "6.5",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 6.5,
+            "w": "6.5",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 26,
+            "w": "26",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 13,
+        "cells": {
+          "D": {
+            "v": "18.08.2026",
+            "w": "18.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B006",
+            "w": "B006",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT ",
+            "w": "HARD2SOFT ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 15,
+            "w": "15",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 7,
+            "w": "7",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 28,
+            "w": "28",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "D": {
+            "v": "27.08.2026",
+            "w": "27.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B007",
+            "w": "B007",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT ",
+            "w": "HARD2SOFT ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 25,
+            "w": "25",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 6,
+            "w": "6",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 6,
+            "w": "6",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 24,
+            "w": "24",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 14,
+            "w": "14",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 15,
+        "cells": {
+          "D": {
+            "v": "28.08.2026",
+            "w": "28.08.2026",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "B008",
+            "w": "B008",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "HARD2SOFT ",
+            "w": "HARD2SOFT ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": 16,
+            "w": "16",
+            "t": "n",
+            "f": null
+          },
+          "H": {
+            "v": 18,
+            "w": "18",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": "MAYURI ",
+            "w": "MAYURI ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": 9.6,
+            "w": "9.6",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 6.4,
+            "w": "6.4",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "O": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "P": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "Q": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "R": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "S": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "T": {
+            "v": 46,
+            "w": "46",
+            "t": "n",
+            "f": null
+          },
+          "U": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "V": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "W": {
+            "v": 23,
+            "w": "23",
+            "t": "n",
+            "f": null
+          },
+          "X": {
+            "v": 25,
+            "w": "25",
+            "t": "n",
+            "f": null
+          }
+        }
+      }
+    ]
+  },
+  "PURCHASES": {
+    "range": "C4:O16",
+    "totalRows": 13,
+    "headerCandidates": [
+      [],
+      [],
+      [
+        "DATE",
+        "PURCHASE ID",
+        "MATERIAL ID",
+        "MATERIAL NAME",
+        "QUANTITY PURCHASED",
+        "BASE PRICE",
+        "GST RATES",
+        "IGST ",
+        "CGST ",
+        "SGST",
+        "TOTAL AMOUNT (INCUDING GST)",
+        "INVOICE NO.",
+        "STATUS"
+      ],
+      [
+        "03-Aug-2026",
+        "PO-001",
+        "RM002",
+        "POLYPHOSPHATE",
+        "25 KG",
+        "1125",
+        "18%",
+        "5062.5",
+        "0",
+        "0",
+        "33188",
+        "JT/26-27/176",
+        "RECIEVED"
+      ],
+      [
+        "05-Aug-2026",
+        "PO-002",
+        "RM003",
+        "CLOTH BAG",
+        "300 PCS",
+        "20",
+        "0%",
+        "0",
+        "0",
+        "0",
+        "6000",
+        "-",
+        "RECIEVED"
+      ]
+    ],
+    "firstRows": [
+      [],
+      [],
+      [
+        "DATE",
+        "PURCHASE ID",
+        "MATERIAL ID",
+        "MATERIAL NAME",
+        "QUANTITY PURCHASED",
+        "BASE PRICE",
+        "GST RATES",
+        "IGST ",
+        "CGST ",
+        "SGST",
+        "TOTAL AMOUNT (INCUDING GST)",
+        "INVOICE NO.",
+        "STATUS"
+      ],
+      [
+        "03-Aug-2026",
+        "PO-001",
+        "RM002",
+        "POLYPHOSPHATE",
+        "25 KG",
+        "1125",
+        "18%",
+        "5062.5",
+        "0",
+        "0",
+        "33188",
+        "JT/26-27/176",
+        "RECIEVED"
+      ],
+      [
+        "05-Aug-2026",
+        "PO-002",
+        "RM003",
+        "CLOTH BAG",
+        "300 PCS",
+        "20",
+        "0%",
+        "0",
+        "0",
+        "0",
+        "6000",
+        "-",
+        "RECIEVED"
+      ],
+      [
+        "12-Aug-2026",
+        "PO-003",
+        "RM002",
+        "POLYPHOSPHATE",
+        "100 KG",
+        "1810",
+        "18%",
+        "32580",
+        "0",
+        "0",
+        "32580",
+        "JT/26-27/203",
+        "RECIEVED"
+      ],
+      [
+        "16- Aug-2026",
+        "PO-004",
+        "RM008",
+        "BIG CAP",
+        "1200 PCS",
+        "20",
+        "18%",
+        "4320",
+        "0",
+        "0",
+        "28320",
+        "-",
+        "RECIEVED"
+      ],
+      [
+        "16- Aug-2026",
+        "PO-005",
+        "RM009",
+        "SMALL CAPS",
+        "1000 PCS",
+        "10",
+        "18%",
+        "1800",
+        "0",
+        "0",
+        "11800",
+        "-",
+        "RECIEVED"
+      ],
+      [
+        "18-Aug-2026",
+        "PO-006",
+        "RM003",
+        "CLOTH BAG",
+        "450 PCS",
+        "20",
+        "0%",
+        "0",
+        "0",
+        "0",
+        "9000",
+        "-",
+        "RECIEVED"
+      ],
+      [
+        "27-Aug-2026",
+        "PO-007",
+        "RM001",
+        "ANTI-SCALANT BALLS",
+        "100 KG",
+        "360",
+        "18%",
+        "6480",
+        "0",
+        "0",
+        "42480",
+        "JT/26-27/232",
+        "RECIEVED"
+      ],
+      [
+        "28-Aug-2026",
+        "PO-008",
+        "RM001",
+        "ANTI-SCALANT BALLS",
+        "25 KG",
+        "381.36",
+        "18%",
+        "0",
+        "858.05",
+        "858.05",
+        "11250",
+        "GST1752",
+        "RECIEVED"
+      ],
+      [
+        "29-Aug-2026",
+        "PO-009",
+        "RM009",
+        "STRING",
+        "200 M",
+        "1.895",
+        "18%",
+        "7186.59",
+        "0",
+        "0",
+        "398.01",
+        "IN-7131",
+        "RECIEVED"
+      ],
+      [
+        "29-Aug-2026",
+        "PO-010",
+        "RM010",
+        "ROUND STICKERS",
+        "2000 PCS",
+        "0.493",
+        "18%",
+        "177.68",
+        "0",
+        "0",
+        "1164.83",
+        "IN-30553",
+        "RECIEVED"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 6,
+        "cells": {
+          "C": {
+            "v": "DATE",
+            "w": "DATE",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PURCHASE ID",
+            "w": "PURCHASE ID",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "MATERIAL ID",
+            "w": "MATERIAL ID",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "MATERIAL NAME",
+            "w": "MATERIAL NAME",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "QUANTITY PURCHASED",
+            "w": "QUANTITY PURCHASED",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "BASE PRICE",
+            "w": "BASE PRICE",
+            "t": "s",
+            "f": null
+          },
+          "I": {
+            "v": "GST RATES",
+            "w": "GST RATES",
+            "t": "s",
+            "f": null
+          },
+          "J": {
+            "v": "IGST ",
+            "w": "IGST ",
+            "t": "s",
+            "f": null
+          },
+          "K": {
+            "v": "CGST ",
+            "w": "CGST ",
+            "t": "s",
+            "f": null
+          },
+          "L": {
+            "v": "SGST",
+            "w": "SGST",
+            "t": "s",
+            "f": null
+          },
+          "M": {
+            "v": "TOTAL AMOUNT (INCUDING GST)",
+            "w": "TOTAL AMOUNT (INCUDING GST)",
+            "t": "s",
+            "f": null
+          },
+          "N": {
+            "v": "INVOICE NO.",
+            "w": "INVOICE NO.",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "STATUS",
+            "w": "STATUS",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 7,
+        "cells": {
+          "C": {
+            "v": "2026-08-02T18:29:50.000Z",
+            "w": "03-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-001",
+            "w": "PO-001",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM002",
+            "w": "RM002",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "POLYPHOSPHATE",
+            "w": "POLYPHOSPHATE",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "25 KG",
+            "w": "25 KG",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 1125,
+            "w": "1125",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 5062.5,
+            "w": "5062.5",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 33188,
+            "w": "33188",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "JT/26-27/176",
+            "w": "JT/26-27/176",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "C": {
+            "v": "2026-08-04T18:29:50.000Z",
+            "w": "05-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-002",
+            "w": "PO-002",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM003",
+            "w": "RM003",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "CLOTH BAG",
+            "w": "CLOTH BAG",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "300 PCS",
+            "w": "300 PCS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0,
+            "w": "0%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 6000,
+            "w": "6000",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "C": {
+            "v": "2026-08-11T18:29:50.000Z",
+            "w": "12-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-003",
+            "w": "PO-003",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM002",
+            "w": "RM002",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "POLYPHOSPHATE",
+            "w": "POLYPHOSPHATE",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "100 KG",
+            "w": "100 KG",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 1810,
+            "w": "1810",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 32580,
+            "w": "32580",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 32580,
+            "w": "32580",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "JT/26-27/203",
+            "w": "JT/26-27/203",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 10,
+        "cells": {
+          "C": {
+            "v": "2026-08-15T18:29:50.000Z",
+            "w": "16- Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-004",
+            "w": "PO-004",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM008",
+            "w": "RM008",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "BIG CAP",
+            "w": "BIG CAP",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "1200 PCS",
+            "w": "1200 PCS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 4320,
+            "w": "4320",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 28320,
+            "w": "28320",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "C": {
+            "v": "2026-08-15T18:29:50.000Z",
+            "w": "16- Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-005",
+            "w": "PO-005",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM009",
+            "w": "RM009",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "SMALL CAPS",
+            "w": "SMALL CAPS",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "1000 PCS",
+            "w": "1000 PCS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 10,
+            "w": "10",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 1800,
+            "w": "1800",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 11800,
+            "w": "11800",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 12,
+        "cells": {
+          "C": {
+            "v": "2026-08-17T18:29:50.000Z",
+            "w": "18-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-006",
+            "w": "PO-006",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM003",
+            "w": "RM003",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "CLOTH BAG",
+            "w": "CLOTH BAG",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "450 PCS",
+            "w": "450 PCS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0,
+            "w": "0%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 9000,
+            "w": "9000",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 13,
+        "cells": {
+          "C": {
+            "v": "2026-08-26T18:29:50.000Z",
+            "w": "27-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-007",
+            "w": "PO-007",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM001",
+            "w": "RM001",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "ANTI-SCALANT BALLS",
+            "w": "ANTI-SCALANT BALLS",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "100 KG",
+            "w": "100 KG",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 360,
+            "w": "360",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 6480,
+            "w": "6480",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 42480,
+            "w": "42480",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "JT/26-27/232",
+            "w": "JT/26-27/232",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "C": {
+            "v": "2026-08-27T18:29:50.000Z",
+            "w": "28-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-008",
+            "w": "PO-008",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM001",
+            "w": "RM001",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "ANTI-SCALANT BALLS",
+            "w": "ANTI-SCALANT BALLS",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "25 KG",
+            "w": "25 KG",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 381.36,
+            "w": "381.36",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 858.05,
+            "w": "858.05",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 858.05,
+            "w": "858.05",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 11250,
+            "w": "11250",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "GST1752",
+            "w": "GST1752",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 15,
+        "cells": {
+          "C": {
+            "v": "2026-08-28T18:29:50.000Z",
+            "w": "29-Aug-2026",
+            "t": "d",
+            "f": null
+          },
+          "D": {
+            "v": "PO-009",
+            "w": "PO-009",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "RM009",
+            "w": "RM009",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "STRING",
+            "w": "STRING",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "200 M",
+            "w": "200 M",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 1.895,
+            "w": "1.895",
+            "t": "n",
+            "f": null
+          },
+          "I": {
+            "v": 0.18,
+            "w": "18%",
+            "t": "n",
+            "f": null
+          },
+          "J": {
+            "v": 7186.59,
+            "w": "7186.59",
+            "t": "n",
+            "f": null
+          },
+          "K": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "L": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "M": {
+            "v": 398.01,
+            "w": "398.01",
+            "t": "n",
+            "f": null
+          },
+          "N": {
+            "v": "IN-7131",
+            "w": "IN-7131",
+            "t": "s",
+            "f": null
+          },
+          "O": {
+            "v": "RECIEVED",
+            "w": "RECIEVED",
+            "t": "s",
+            "f": null
+          }
+        }
+      }
+    ]
+  },
+  "BILL OF MATERIAL ": {
+    "range": "C4:H43",
+    "totalRows": 40,
+    "headerCandidates": [
+      [],
+      [],
+      [
+        "BILL OF MATERIAL TABLE ONE  ( 01.08.2026 - 27.08.2026)"
+      ],
+      [
+        "MATERIAL ID",
+        "MATERIAL",
+        "UNIT",
+        "STD. QTY. PER PRODUCT",
+        "SPECIFICATIONS",
+        "PURCHASE PRICE PIECE OF HARD2SOFT"
+      ],
+      [
+        "RM001",
+        "ANTI-SCALANT BALLS",
+        "KG",
+        "0.5",
+        "-",
+        "174"
+      ]
+    ],
+    "firstRows": [
+      [],
+      [],
+      [
+        "BILL OF MATERIAL TABLE ONE  ( 01.08.2026 - 27.08.2026)"
+      ],
+      [
+        "MATERIAL ID",
+        "MATERIAL",
+        "UNIT",
+        "STD. QTY. PER PRODUCT",
+        "SPECIFICATIONS",
+        "PURCHASE PRICE PIECE OF HARD2SOFT"
+      ],
+      [
+        "RM001",
+        "ANTI-SCALANT BALLS",
+        "KG",
+        "0.5",
+        "-",
+        "174"
+      ],
+      [
+        "RM002",
+        "POLYPHOSPHATE",
+        "KG",
+        "0.5",
+        "-",
+        "562.5"
+      ],
+      [
+        "RM003",
+        "CLOTH BAG",
+        "PCS",
+        "1",
+        "-",
+        "20"
+      ],
+      [
+        "RM004",
+        "WOVEN CLOTH",
+        "PCS",
+        "1",
+        "330*210MM",
+        "13"
+      ],
+      [
+        "RM005",
+        "NON WOVEN CLOTH",
+        "PCS",
+        "1",
+        "330*210MM",
+        "12"
+      ],
+      [
+        "RM006",
+        "CABLE TIE",
+        "PCS",
+        "1",
+        "-",
+        "1"
+      ],
+      [
+        "RM007",
+        "BLUE CONTAINOR",
+        "PCS",
+        "1",
+        "-",
+        "28"
+      ],
+      [
+        "RM008",
+        "BIG CAP",
+        "PCS",
+        "1",
+        "-",
+        "10"
+      ],
+      [
+        "RM009",
+        "SMALL CAPS",
+        "PCS",
+        "1",
+        "-",
+        "10"
+      ],
+      [
+        "RM010",
+        "STRING",
+        "M",
+        "2",
+        "-",
+        "4"
+      ],
+      [
+        "RM011",
+        "BROUCHER",
+        "PCS",
+        "1",
+        "-",
+        "5"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 6,
+        "cells": {
+          "C": {
+            "v": "BILL OF MATERIAL TABLE ONE  ( 01.08.2026 - 27.08.2026)",
+            "w": "BILL OF MATERIAL TABLE ONE  ( 01.08.2026 - 27.08.2026)",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 7,
+        "cells": {
+          "C": {
+            "v": "MATERIAL ID",
+            "w": "MATERIAL ID",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "MATERIAL",
+            "w": "MATERIAL",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "UNIT",
+            "w": "UNIT",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "STD. QTY. PER PRODUCT",
+            "w": "STD. QTY. PER PRODUCT",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "SPECIFICATIONS",
+            "w": "SPECIFICATIONS",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "PURCHASE PRICE PIECE OF HARD2SOFT",
+            "w": "PURCHASE PRICE PIECE OF HARD2SOFT",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "C": {
+            "v": "RM001",
+            "w": "RM001",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "ANTI-SCALANT BALLS",
+            "w": "ANTI-SCALANT BALLS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 0.5,
+            "w": "0.5",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 174,
+            "w": "174",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "C": {
+            "v": "RM002",
+            "w": "RM002",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "POLYPHOSPHATE",
+            "w": "POLYPHOSPHATE",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 0.5,
+            "w": "0.5",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 562.5,
+            "w": "562.5",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 10,
+        "cells": {
+          "C": {
+            "v": "RM003",
+            "w": "RM003",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "CLOTH BAG",
+            "w": "CLOTH BAG",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "C": {
+            "v": "RM004",
+            "w": "RM004",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "WOVEN CLOTH",
+            "w": "WOVEN CLOTH",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "330*210MM",
+            "w": "330*210MM",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 12,
+        "cells": {
+          "C": {
+            "v": "RM005",
+            "w": "RM005",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "NON WOVEN CLOTH",
+            "w": "NON WOVEN CLOTH",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "330*210MM",
+            "w": "330*210MM",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 13,
+        "cells": {
+          "C": {
+            "v": "RM006",
+            "w": "RM006",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "CABLE TIE",
+            "w": "CABLE TIE",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "C": {
+            "v": "RM007",
+            "w": "RM007",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "BLUE CONTAINOR",
+            "w": "BLUE CONTAINOR",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 28,
+            "w": "28",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 15,
+        "cells": {
+          "C": {
+            "v": "RM008",
+            "w": "RM008",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "BIG CAP",
+            "w": "BIG CAP",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": "-",
+            "w": "-",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": 10,
+            "w": "10",
+            "t": "n",
+            "f": null
+          }
+        }
+      }
+    ]
+  },
+  "RAW MATERIAL ": {
+    "range": "B4:H26",
+    "totalRows": 23,
+    "headerCandidates": [
+      [],
+      [
+        null,
+        "last updated this stock on 31.07.2026"
+      ],
+      [],
+      [
+        null,
+        null,
+        null,
+        "(31.07.2026)"
+      ],
+      [
+        "MATERIAL ID",
+        "MATERIAL",
+        "UNIT",
+        "CURRENT STOCK",
+        "MINIMUM STOCK ",
+        "PURCHASE PRICE PER UNIT (WITHOUT GST)",
+        "REMARKS"
+      ]
+    ],
+    "firstRows": [
+      [],
+      [
+        null,
+        "last updated this stock on 31.07.2026"
+      ],
+      [],
+      [
+        null,
+        null,
+        null,
+        "(31.07.2026)"
+      ],
+      [
+        "MATERIAL ID",
+        "MATERIAL",
+        "UNIT",
+        "CURRENT STOCK",
+        "MINIMUM STOCK ",
+        "PURCHASE PRICE PER UNIT (WITHOUT GST)",
+        "REMARKS"
+      ],
+      [
+        "RM001",
+        "ANTI-SCALANT BALLS",
+        "KG",
+        "40",
+        "25",
+        "347.45"
+      ],
+      [
+        "RM002",
+        "POLYPHOSPHATE",
+        "KG",
+        "0",
+        "50",
+        "1125"
+      ],
+      [
+        "RM003",
+        "CLOTH BAG",
+        "PCS",
+        "88",
+        "30",
+        "20"
+      ],
+      [
+        "RM004",
+        "WOVEN CLOTH",
+        "PCS",
+        "816",
+        "100",
+        "13"
+      ],
+      [
+        "RM005",
+        "NON WOVEN CLOTH",
+        "PCS",
+        "1545",
+        "100",
+        "12"
+      ],
+      [
+        "RM006",
+        "CABLE TIE",
+        "PCS",
+        "334",
+        "50",
+        "1"
+      ],
+      [
+        "RM007",
+        "BLUE CONTAINOR",
+        "PCS",
+        "524",
+        "200",
+        "28"
+      ],
+      [
+        "RM008",
+        "BIG CAP",
+        "PCS",
+        "175",
+        "200",
+        "10"
+      ],
+      [
+        "RM009",
+        "SMALL CAPS",
+        "PCS",
+        "143",
+        "200",
+        "10"
+      ],
+      [
+        "RM010",
+        "STRING",
+        "M",
+        "333",
+        "50",
+        "4"
+      ]
+    ],
+    "sampleWithFormulas": [
+      {
+        "row": 5,
+        "cells": {
+          "C": {
+            "v": "last updated this stock on 31.07.2026",
+            "w": "last updated this stock on 31.07.2026",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 7,
+        "cells": {
+          "E": {
+            "v": "(31.07.2026)",
+            "w": "(31.07.2026)",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 8,
+        "cells": {
+          "B": {
+            "v": "MATERIAL ID",
+            "w": "MATERIAL ID",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "MATERIAL",
+            "w": "MATERIAL",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "UNIT",
+            "w": "UNIT",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": "CURRENT STOCK",
+            "w": "CURRENT STOCK",
+            "t": "s",
+            "f": null
+          },
+          "F": {
+            "v": "MINIMUM STOCK ",
+            "w": "MINIMUM STOCK ",
+            "t": "s",
+            "f": null
+          },
+          "G": {
+            "v": "PURCHASE PRICE PER UNIT (WITHOUT GST)",
+            "w": "PURCHASE PRICE PER UNIT (WITHOUT GST)",
+            "t": "s",
+            "f": null
+          },
+          "H": {
+            "v": "REMARKS",
+            "w": "REMARKS",
+            "t": "s",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 9,
+        "cells": {
+          "B": {
+            "v": "RM001",
+            "w": "RM001",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "ANTI-SCALANT BALLS",
+            "w": "ANTI-SCALANT BALLS",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 40,
+            "w": "40",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 25,
+            "w": "25",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 347.45,
+            "w": "347.45",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 10,
+        "cells": {
+          "B": {
+            "v": "RM002",
+            "w": "RM002",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "POLYPHOSPHATE",
+            "w": "POLYPHOSPHATE",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "KG",
+            "w": "KG",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 0,
+            "w": "0",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 50,
+            "w": "50",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 1125,
+            "w": "1125",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 11,
+        "cells": {
+          "B": {
+            "v": "RM003",
+            "w": "RM003",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "CLOTH BAG",
+            "w": "CLOTH BAG",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 88,
+            "w": "88",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 30,
+            "w": "30",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 20,
+            "w": "20",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 12,
+        "cells": {
+          "B": {
+            "v": "RM004",
+            "w": "RM004",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "WOVEN CLOTH",
+            "w": "WOVEN CLOTH",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 816,
+            "w": "816",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 100,
+            "w": "100",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 13,
+            "w": "13",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 13,
+        "cells": {
+          "B": {
+            "v": "RM005",
+            "w": "RM005",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "NON WOVEN CLOTH",
+            "w": "NON WOVEN CLOTH",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 1545,
+            "w": "1545",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 100,
+            "w": "100",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 12,
+            "w": "12",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 14,
+        "cells": {
+          "B": {
+            "v": "RM006",
+            "w": "RM006",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "CABLE TIE",
+            "w": "CABLE TIE",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 334,
+            "w": "334",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 50,
+            "w": "50",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 1,
+            "w": "1",
+            "t": "n",
+            "f": null
+          }
+        }
+      },
+      {
+        "row": 15,
+        "cells": {
+          "B": {
+            "v": "RM007",
+            "w": "RM007",
+            "t": "s",
+            "f": null
+          },
+          "C": {
+            "v": "BLUE CONTAINOR",
+            "w": "BLUE CONTAINOR",
+            "t": "s",
+            "f": null
+          },
+          "D": {
+            "v": "PCS",
+            "w": "PCS",
+            "t": "s",
+            "f": null
+          },
+          "E": {
+            "v": 524,
+            "w": "524",
+            "t": "n",
+            "f": null
+          },
+          "F": {
+            "v": 200,
+            "w": "200",
+            "t": "n",
+            "f": null
+          },
+          "G": {
+            "v": 28,
+            "w": "28",
+            "t": "n",
+            "f": null
+          }
+        }
+      }
+    ]
+  }
+}

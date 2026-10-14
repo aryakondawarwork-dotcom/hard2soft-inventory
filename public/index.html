@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hard2Soft — Inventory & Operations Management</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .badge-reorder { background-color: #fef2f2; color: #dc2626; border: 1px solid #fecaca; }
+    .badge-healthy { background-color: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased h-screen flex overflow-hidden">
+
+  <!-- ================= SIDEBAR NAVIGATION ================= -->
+  <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0 border-r border-slate-800 select-none">
+    <!-- Brand Header -->
+    <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800">
+      <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/20">
+        H2S
+      </div>
+      <div>
+        <h1 class="text-base font-bold text-white tracking-tight leading-tight">HARD2SOFT</h1>
+        <p class="text-[11px] text-slate-400 font-mono tracking-wider">OPERATIONS HUB</p>
+      </div>
+    </div>
+
+    <!-- User Profile & Role Switcher -->
+    <div class="p-4 mx-3 my-3 bg-slate-800/60 rounded-xl border border-slate-700/50 flex items-center justify-between">
+      <div class="flex items-center gap-3 overflow-hidden">
+        <div id="userAvatar" class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center text-sm border border-blue-500/30 flex-shrink-0">
+          OW
+        </div>
+        <div class="truncate">
+          <p id="userNameDisplay" class="text-xs font-semibold text-white truncate">Hard2Soft Owner</p>
+          <span id="userRoleBadge" class="inline-block text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            OWNER
+          </span>
+        </div>
+      </div>
+      <button onclick="openLoginModal()" title="Switch Account / Role" class="text-slate-400 hover:text-white p-1.5 hover:bg-slate-700 rounded-lg transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+      </button>
+    </div>
+
+    <!-- Navigation Links -->
+    <nav class="flex-1 px-3 space-y-1 overflow-y-auto custom-scrollbar text-sm font-medium">
+      <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span>Dashboard</span>
+      </button>
+
+      <button onclick="navigateTo('manufacturing')" id="nav-manufacturing" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span>Manufacturing</span>
+      </button>
+
+      <button onclick="navigateTo('sales')" id="nav-sales" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>Sales & Dispatch</span>
+      </button>
+
+      <button onclick="navigateTo('raw-materials')" id="nav-raw-materials" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <span>Raw Materials</span>
+      </button>
+
+      <button onclick="navigateTo('bom')" id="nav-bom" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+        <svg class="w-5 h-5 text-slate-400 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span>Bill of Material</span>
+      </button>
+
+      <!-- Owner Only Navigation Items -->
+      <div id="ownerOnlyNav" class="pt-3 border-t border-slate-800/80 space-y-1">
+        <p class="px-3 text-[10px] font-mono tracking-wider text-slate-400 uppercase font-semibold">Owner Modules</p>
+        
+        <button onclick="navigateTo('analytics')" id="nav-analytics" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Financial Analytics</span>
+        </button>
+
+        <button onclick="navigateTo('purchases')" id="nav-purchases" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+          <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          <span>Purchases (PO Lots)</span>
+        </button>
+
+        <button onclick="navigateTo('audit')" id="nav-audit" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Audit Trail</span>
+        </button>
+
+        <button onclick="navigateTo('backups')" id="nav-backups" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition group">
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/></svg>
+          <span>Backups & Recovery</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Google Sheet Status Footer -->
+    <div class="p-3 border-t border-slate-800 bg-slate-950/40 text-xs">
+      <div class="flex items-center justify-between mb-1.5">
+        <span class="text-slate-400 text-[11px] font-medium flex items-center gap-1.5">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          Google Sheets
+        </span>
+        <span id="syncModeTag" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">SNAPSHOT</span>
+      </div>
+      <p id="lastSyncTimeText" class="text-[10px] text-slate-400 truncate mb-2">Sync: Checking...</p>
+      <div class="flex gap-1.5">
+        <button onclick="triggerSyncNow()" id="syncNowBtn" class="flex-1 bg-slate-800 hover:bg-slate-700 text-white font-medium py-1 px-2 rounded text-[11px] transition flex items-center justify-center gap-1">
+          <svg class="w-3 h-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Sync Now
+        </button>
+        <button onclick="openSyncModal()" title="Sheet Connection Settings" class="bg-slate-800 hover:bg-slate-700 text-slate-300 py-1 px-2 rounded text-[11px] transition">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT WRAPPER ================= -->
+  <main class="flex-1 flex flex-col h-screen overflow-hidden bg-slate-50">
+    
+    <!-- Top Bar -->
+    <header class="h-16 bg-white border-b border-slate-200 px-8 flex items-center justify-between flex-shrink-0 shadow-sm">
+      <div class="flex items-center gap-4">
+        <h2 id="pageTitle" class="text-xl font-extrabold text-slate-800 tracking-tight">Dashboard Overview</h2>
+        <!-- Interactive Period Quick Filter Slider -->
+        <div id="periodFilterContainer" class="hidden items-center gap-1 bg-slate-200/70 p-1 rounded-xl border border-slate-200 shadow-inner">
+          <button type="button" onclick="setQuickFilter('TODAY')" id="filter-btn-TODAY" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+            <span>📅</span> Today
+          </button>
+          <button type="button" onclick="setQuickFilter('MONTH')" id="filter-btn-MONTH" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+            <span>🗓️</span> Month
+          </button>
+          <button type="button" onclick="setQuickFilter('YEAR')" id="filter-btn-YEAR" class="period-btn px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+            <span>📈</span> Year
+          </button>
+          <button type="button" onclick="setQuickFilter('ALL')" id="filter-btn-ALL" class="period-btn px-3 py-1 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm border border-slate-300/80 transition flex items-center gap-1">
+            <span>🌐</span> All Time
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <!-- Quick Action Buttons -->
+        <button onclick="openCreateBatchModal()" class="bg-slate-900 hover:bg-slate-800 text-white font-medium px-3.5 py-1.5 rounded-lg text-xs shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          New Batch
+        </button>
+        <button onclick="openCreateOrderModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3.5 py-1.5 rounded-lg text-xs shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+          New Sales Order
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Content Viewport -->
+    <div id="contentViewport" class="flex-1 overflow-y-auto p-8 custom-scrollbar">
+      <!-- Dynamic Views Injected Here by app.js -->
+      <div id="viewContainer"></div>
+    </div>
+  </main>
+
+  <!-- ================= MODALS ================= -->
+  <!-- 1. Account / Login Modal -->
+  <div id="loginModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-800">Switch Account Role</h3>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p class="text-xs text-slate-600">Select one of the initial verified accounts or login with custom credentials:</p>
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="switchRoleFast('owner')" class="p-4 rounded-xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100 text-left transition">
+            <span class="inline-block px-1.5 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold font-mono">OWNER</span>
+            <p class="text-xs font-bold text-slate-800 mt-2">Main Owner</p>
+            <p class="text-[11px] text-slate-500">Full access to financials, supplier costs, BOM, and settings.</p>
+          </button>
+          <button onclick="switchRoleFast('employee')" class="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-left transition">
+            <span class="inline-block px-1.5 py-0.5 rounded bg-slate-700 text-white text-[10px] font-bold font-mono">EMPLOYEE</span>
+            <p class="text-xs font-bold text-slate-800 mt-2">Operations Staff</p>
+            <p class="text-[11px] text-slate-500">Can view stock & enter manufacturing / sales records.</p>
+          </button>
+        </div>
+        <div class="pt-2 border-t border-slate-100">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Custom Password Login</label>
+          <input type="text" id="loginUsername" placeholder="Username (e.g. owner@hard2soft.com)" class="w-full text-xs p-2.5 border rounded-lg mb-2 border-slate-200">
+          <input type="password" id="loginPassword" placeholder="Password" class="w-full text-xs p-2.5 border rounded-lg mb-3 border-slate-200">
+          <button onclick="submitCustomLogin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-2 rounded-lg text-xs transition">
+            Sign In with Password
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Create / Edit Manufacturing Batch Modal -->
+  <div id="batchModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="batchModalTitle" class="text-base font-bold text-slate-800">Create Manufacturing Batch</h3>
+          <p class="text-xs text-slate-500">Record actual material consumption driven by physical usage.</p>
+        </div>
+        <button onclick="closeBatchModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form id="batchForm" onsubmit="handleBatchSubmit(event)" class="p-6 overflow-y-auto custom-scrollbar space-y-4">
+        <!-- Batch Type Selector -->
+        <div class="flex items-center gap-6 p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+          <span class="font-bold text-slate-700">Batch Type:</span>
+          <label class="flex items-center gap-2 cursor-pointer font-medium text-slate-800">
+            <input type="radio" name="batchTypeOption" id="batchTypeRegular" value="REGULAR" checked onchange="handleBatchTypeChange('REGULAR')" class="text-blue-600 focus:ring-blue-500">
+            <span>Regular Production Batch (Consumes Raw Materials)</span>
+          </label>
+          <label class="flex items-center gap-2 cursor-pointer font-medium text-amber-800">
+            <input type="radio" name="batchTypeOption" id="batchTypeReturn" value="RETURN" onchange="handleBatchTypeChange('RETURN')" class="text-amber-600 focus:ring-amber-500">
+            <span class="font-bold">Return Inspection Batch (Zero Raw Materials)</span>
+          </label>
+        </div>
+
+        <div id="returnBatchInfoBanner" class="hidden p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800">
+          <strong>ℹ️ Return Inspection Batch:</strong> Records returned finished goods that have been inspected, tested, and repackaged. Raw material consumption is set to 0 so chemical balls and components are not deducted twice. Only plastic sleeves used for repackaging are deducted.
+        </div>
+
+        <div class="grid grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Batch Number *</label>
+            <input type="text" id="batchNoInput" required placeholder="e.g. B020" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+            <input type="text" id="batchDateInput" required placeholder="DD.MM.YYYY" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Units Produced *</label>
+            <input type="number" id="batchUnitsInput" required min="1" step="1" oninput="recalcBatchBomComparison()" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1" title="Separate field for plastic sleeves used">Plastic Sleeves Used *</label>
+            <input type="number" id="batchSleevesInput" required min="0" step="1" placeholder="e.g. 15" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Operator Name</label>
+            <input type="text" id="batchOperatorInput" placeholder="e.g. MAYURI" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Remarks</label>
+            <input type="text" id="batchRemarkInput" placeholder="Optional notes" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+          </div>
+        </div>
+
+        <!-- BOM vs Actual Consumption Comparison Table -->
+        <div class="mt-4 border border-slate-200 rounded-xl overflow-hidden">
+          <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex justify-between items-center">
+            <span class="text-xs font-bold text-slate-700">Raw Material Consumption (14 Materials)</span>
+            <span id="effectiveBomLabel" class="text-[11px] text-blue-600 font-medium">BOM: Table 2 (Anti-Scalant 0.6 kg, Polyphosphate 0.4 kg)</span>
+          </div>
+          <div class="max-h-56 overflow-y-auto custom-scrollbar">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-500 sticky top-0 border-b">
+                <tr>
+                  <th class="p-2 pl-4">Material</th>
+                  <th class="p-2">Standard Qty</th>
+                  <th class="p-2">Actual Consumed *</th>
+                  <th class="p-2">Variance</th>
+                </tr>
+              </thead>
+              <tbody id="batchMaterialInputsBody" class="divide-y divide-slate-100">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closeBatchModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" id="saveBatchSubmitBtn" class="px-5 py-2 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg shadow-sm">Save & Recalculate FIFO</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Create / Edit Sales Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <h3 id="orderModalTitle" class="text-base font-bold text-slate-800">Create Sales & Dispatch Record</h3>
+        <button onclick="closeOrderModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="p-6 overflow-y-auto custom-scrollbar space-y-4">
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Order ID *</label>
+            <input type="text" id="orderIdInput" required placeholder="#1415 or Amazon ID" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+            <input type="text" id="orderDateInput" required placeholder="DD.MM.YYYY" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Channel *</label>
+            <select id="orderChannelInput" onchange="handleChannelChange()" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+              <option value="SHOPIFY">SHOPIFY</option>
+              <option value="AMAZON">AMAZON</option>
+              <option value="FLIPKART">FLIPKART</option>
+              <option value="WARRANTY PIECE">WARRANTY PIECE (Free Replacement)</option>
+              <option value="DIRECT">DIRECT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Customer Name *</label>
+            <input type="text" id="orderCustNameInput" required placeholder="Full Name" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">State *</label>
+            <input type="text" id="orderStateInput" required oninput="recalcOrderGstPreview()" placeholder="e.g. MAHARASHTRA, DELHI" class="w-full text-xs p-2 border rounded-lg border-slate-300 uppercase">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity *</label>
+            <input type="number" id="orderQtyInput" required min="1" step="1" value="1" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Small Bags (₹5)</label>
+            <input type="number" id="orderSmallBagsInput" min="0" step="1" value="1" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Big Bags (₹10)</label>
+            <input type="number" id="orderBigBagsInput" min="0" step="1" value="0" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Dispatched? *</label>
+            <select id="orderDispatchedInput" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-bold text-blue-700">
+              <option value="YES">YES (Deduct FG Stock)</option>
+              <option value="NO">NO (Pending Dispatch)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total Amount (Inc. GST) *</label>
+            <input type="number" id="orderTotalInput" step="0.01" required oninput="recalcOrderGstPreview()" placeholder="e.g. 3699" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Courier Partner</label>
+            <input type="text" id="orderCourierInput" value="DELHIVERY" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="orderStatusInput" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+              <option value="DELIVERED">DELIVERED</option>
+              <option value="IN_TRANSIT">IN TRANSIT</option>
+              <option value="RETURNED">RETURNED</option>
+              <option value="CANCELLED">CANCELLED</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Real-time GST preview box -->
+        <div id="gstPreviewBox" class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs flex justify-between text-slate-700">
+          <div>Taxable Amount: <span id="previewTaxable" class="font-bold font-mono">₹0.00</span></div>
+          <div>IGST: <span id="previewIgst" class="font-bold font-mono">₹0.00</span></div>
+          <div>CGST: <span id="previewCgst" class="font-bold font-mono">₹0.00</span></div>
+          <div>SGST: <span id="previewSgst" class="font-bold font-mono">₹0.00</span></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closeOrderModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white rounded-lg shadow-sm">Save Sales Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3B. Create / Edit Purchase Order Modal (Owner Only) -->
+  <div id="purchaseModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 id="purchaseModalTitle" class="text-base font-bold text-slate-800">New Purchase Order</h3>
+          <p class="text-xs text-slate-500">Inward raw materials with landed base price and GST.</p>
+        </div>
+        <button onclick="closePurchaseModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
+      </div>
+
+      <form id="purchaseForm" onsubmit="handlePurchaseSubmit(event)" class="p-6 overflow-y-auto custom-scrollbar space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Purchase ID (PO #) *</label>
+            <input type="text" id="poIdInput" required placeholder="e.g. PO-011" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
+            <input type="text" id="poDateInput" required placeholder="DD.MM.YYYY" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Raw Material *</label>
+            <select id="poMatIdInput" onchange="handlePoMaterialChange()" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+              <option value="RM001" data-name="ANTI-SCALANT BALLS">RM001 - ANTI-SCALANT BALLS</option>
+              <option value="RM002" data-name="POLYPHOSPHATE">RM002 - POLYPHOSPHATE</option>
+              <option value="RM003" data-name="CLOTH BAG">RM003 - CLOTH BAG</option>
+              <option value="RM004" data-name="WOVEN CLOTH">RM004 - WOVEN CLOTH</option>
+              <option value="RM005" data-name="NON WOVEN CLOTH">RM005 - NON WOVEN CLOTH</option>
+              <option value="RM006" data-name="CABLE TIE">RM006 - CABLE TIE</option>
+              <option value="RM007" data-name="BLUE CONTAINOR">RM007 - BLUE CONTAINOR</option>
+              <option value="RM008" data-name="BIG CAP">RM008 - BIG CAP</option>
+              <option value="RM009" data-name="SMALL CAPS">RM009 - SMALL CAPS</option>
+              <option value="RM010" data-name="STRING">RM010 - STRING</option>
+              <option value="RM011" data-name="BROUCHER">RM011 - BROUCHER</option>
+              <option value="RM012" data-name="PLASTIC SLEEVES">RM012 - PLASTIC SLEEVES</option>
+              <option value="RM013" data-name="PACKAGING BOX">RM013 - PACKAGING BOX</option>
+              <option value="RM014" data-name="ROUND STICKER">RM014 - ROUND STICKER</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity Purchased *</label>
+            <input type="text" id="poQtyInput" required placeholder="e.g. 500 or 50 kg" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Base Price / Unit (₹) *</label>
+            <input type="number" id="poBasePriceInput" step="0.01" required oninput="recalcPoTotalPreview()" placeholder="e.g. 55" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">GST Rate</label>
+            <select id="poGstRateInput" onchange="recalcPoTotalPreview()" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+              <option value="18%">18%</option>
+              <option value="12%">12%</option>
+              <option value="5%">5%</option>
+              <option value="0%">0%</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Total (Inc. GST) ₹</label>
+            <input type="number" id="poTotalInput" step="0.01" placeholder="Calculated" class="w-full text-xs p-2 border rounded-lg border-slate-300 font-mono bg-slate-50">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Invoice Number</label>
+            <input type="text" id="poInvoiceInput" placeholder="e.g. INV-2026-99" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Status</label>
+            <select id="poStatusInput" class="w-full text-xs p-2 border rounded-lg border-slate-300">
+              <option value="RECIEVED">RECIEVED</option>
+              <option value="ORDERED">ORDERED</option>
+              <option value="IN_TRANSIT">IN TRANSIT</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closePurchaseModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm">Save Purchase Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Google Sheets Sync & Configuration Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <h3 class="text-base font-bold text-slate-800">Google Sheets Connection Status</h3>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs text-slate-700">
+        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
+          <div class="flex justify-between"><span class="text-slate-500">Spreadsheet ID:</span> <span class="font-mono text-slate-800">1odFVMNJ1C6JDqHdfAguTPpx_HZL3WAMuC_CAkW7NaTA</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Active Mode:</span> <span id="modalSyncMode" class="font-bold font-mono text-blue-600">SNAPSHOT_VERIFIED</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Last Sync Time:</span> <span id="modalLastSync" class="font-mono text-slate-800">-</span></div>
+        </div>
+
+        <div class="border-t pt-3 space-y-2">
+          <h4 class="font-bold text-slate-800">Enabling Production Google Authorization:</h4>
+          <p class="text-slate-600 leading-relaxed">
+            The application is currently running against your verified 100% genuine spreadsheet data snapshot (`HARD2SOFT_INVENTORY.xlsx`).
+          </p>
+          <p class="text-slate-600 leading-relaxed">
+            To enable live two-way synchronization directly to Google Drive, choose either:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-slate-600">
+            <li><strong>Service Account (Recommended):</strong> Place your Google Cloud service account JSON file in the project folder and set <code class="bg-slate-100 px-1 py-0.5 rounded font-mono">GOOGLE_SERVICE_ACCOUNT_KEY_PATH=./service-account.json</code> in your <code class="font-mono">.env</code>. Share the sheet with your service account email.</li>
+            <li><strong>Google Apps Script:</strong> Deploy a Web App attached to the sheet and set <code class="bg-slate-100 px-1 py-0.5 rounded font-mono">GOOGLE_APPS_SCRIPT_URL</code> in your <code class="font-mono">.env</code>.</li>
+          </ul>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button onclick="closeSyncModal()" class="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-lg text-xs">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Operating Expense Modal -->
+  <div id="expenseModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
+        <h3 id="expenseModalTitle" class="text-base font-bold text-slate-800">Add Operating Expense</h3>
+        <button type="button" onclick="closeExpenseModal()" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <form id="expenseForm" onsubmit="handleExpenseSubmit(event)" class="p-6 space-y-4">
+        <input type="hidden" id="exp-id" value="">
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Expense Date *</label>
+            <input type="date" id="exp-date" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
+            <select id="exp-category" required class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+              <option value="RENT">Factory / Warehouse Rent</option>
+              <option value="ELECTRICITY">Power & Utility Bills</option>
+              <option value="MARKETING">Meta / Google Ads & Marketing</option>
+              <option value="SALARIES">Staff & Labour Salaries</option>
+              <option value="SHIPPING">Extra Freight & Transport</option>
+              <option value="PACKAGING">Packaging Consumables & Tape</option>
+              <option value="MAINTENANCE">Equipment Maintenance & Repairs</option>
+              <option value="SOFTWARE">Software & Cloud Subscriptions</option>
+              <option value="MISCELLANEOUS">Miscellaneous / Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Description / Payee *</label>
+          <input type="text" id="exp-description" required placeholder="e.g. Meta Ads campaign, Factory landlord, Packing tape bulk order" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
+            <input type="number" id="exp-amount" step="0.01" min="0" required placeholder="0.00" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode</label>
+            <select id="exp-paymentMode" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none bg-white">
+              <option value="UPI">UPI / QR</option>
+              <option value="BANK_TRANSFER">NEFT / RTGS / IMPS</option>
+              <option value="CARD">Credit / Debit Card</option>
+              <option value="CASH">Cash</option>
+              <option value="CHEQUE">Cheque</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Invoice / Reference No</label>
+            <input type="text" id="exp-invoiceRef" placeholder="e.g. INV-2024-089 or UTR No" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Remarks</label>
+            <input type="text" id="exp-notes" placeholder="Optional notes" class="w-full px-3 py-2 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-4 border-t border-slate-100">
+          <button type="button" onclick="closeExpenseModal()" class="px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 rounded-lg">Cancel</button>
+          <button type="submit" id="saveExpenseSubmitBtn" class="px-5 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-sm">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- Application Logic JS -->
+  <script src="/app.js"></script>
+</body>
+</html>
