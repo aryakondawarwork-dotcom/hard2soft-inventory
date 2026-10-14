@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+service-account*.json
+*.key
+*.pem
+data/backups/
+cloudflared.exe
