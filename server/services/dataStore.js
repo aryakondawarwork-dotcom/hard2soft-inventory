@@ -407,6 +407,9 @@ export class DataStore {
       this.fifoEngine.setData(this.purchases, this.manufacturingEngine.batches);
       this.recalculate();
 
+      // Write through to Google Sheets
+      await this.googleSheetsService.writeRecord('PURCHASES', normalizedPurchase, user, reason);
+
       return normalizedPurchase;
     } finally {
       this.auditService.releaseLock();
