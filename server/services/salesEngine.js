@@ -6,6 +6,8 @@
  * and precise GST tax calculation (18% Maharashtra CGST/SGST vs Interstate IGST).
  */
 
+import fs from 'fs';
+import path from 'path';
 import { DateEngine } from './dateEngine.js';
 
 export const GST_RATE = 0.18;
@@ -13,10 +15,36 @@ export const SMALL_BAG_COST = 5.0;
 export const BIG_BAG_COST = 10.0;
 export const HOME_STATE = 'MAHARASHTRA';
 
+const RESTOCKED_RETURNS_FILE = path.resolve('data', 'restocked_returns.json');
+const DEFAULT_RESTOCKED = ['1343', '1347', '1356', '1357', '1359', '1391', '1396', '1405'];
+
+function loadRestockedReturns() {
+  try {
+    if (fs.existsSync(RESTOCKED_RETURNS_FILE)) {
+      const data = JSON.parse(fs.readFileSync(RESTOCKED_RETURNS_FILE, 'utf8'));
+      if (Array.isArray(data)) return new Set(data.map(id => String(id).replace('#', '').trim()));
+    }
+  } catch (e) {
+    // fallback
+  }
+  return new Set(DEFAULT_RESTOCKED);
+}
+
+function saveRestockedReturns(set) {
+  try {
+    const dir = path.dirname(RESTOCKED_RETURNS_FILE);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(RESTOCKED_RETURNS_FILE, JSON.stringify([...set], null, 2), 'utf8');
+  } catch (e) {
+    // ignore
+  }
+}
+
 export class SalesEngine {
   constructor(salesOrders = []) {
     this.orders = [];
     this.returnsQuarantine = [];
+    this.restockedSet = loadRestockedReturns();
     this.setData(salesOrders);
   }
 
@@ -58,13 +86,11 @@ export class SalesEngine {
 
     let returnApproved = false;
     if (status === 'RETURNED') {
+      const idClean = String(orderId).replace('#', '').trim();
       if (raw.returnApproved !== undefined) {
         returnApproved = Boolean(raw.returnApproved);
       } else {
-        // Owner confirmed: the historical customer returns from workbook arrived back at facility and were restocked
-        const idClean = String(orderId).replace('#', '').trim();
-        const historicalConfirmed = ['1347', '1356', '1357', '1359', '1391', '1396', '1405'];
-        returnApproved = historicalConfirmed.includes(idClean);
+        returnApproved = this.restockedSet.has(idClean);
       }
     }
 
@@ -281,6 +307,13 @@ export class SalesEngine {
     if (order.status !== 'RETURNED') throw new Error(`Order ${orderId} is not in RETURNED status`);
 
     order.returnApproved = !order.returnApproved;
+    const idClean = String(orderId).replace('#', '').trim();
+    if (order.returnApproved) {
+      this.restockedSet.add(idClean);
+    } else {
+      this.restockedSet.delete(idClean);
+    }
+    saveRestockedReturns(this.restockedSet);
 
     if (auditTrailCallback) {
       auditTrailCallback({
@@ -303,6 +336,9 @@ export class SalesEngine {
     if (order.status !== 'RETURNED') throw new Error(`Order ${orderId} is not in RETURNED status`);
 
     order.returnApproved = true;
+    const idClean = String(orderId).replace('#', '').trim();
+    this.restockedSet.add(idClean);
+    saveRestockedReturns(this.restockedSet);
 
     if (auditTrailCallback) {
       auditTrailCallback({
