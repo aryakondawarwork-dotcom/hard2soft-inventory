@@ -161,6 +161,9 @@ export class DataStore {
 
       // Write through to Google Sheets if connected
       await this.googleSheetsService.writeRecord('MANUFACTURING', saved, user, reason);
+      if (this.googleSheetsService.syncRawMaterialStock) {
+        await this.googleSheetsService.syncRawMaterialStock(this.fifoEngine.getMaterialBalances());
+      }
 
       return saved;
     } finally {
@@ -183,6 +186,9 @@ export class DataStore {
 
       // Write-through delete to Google Sheets
       await this.googleSheetsService.deleteRecord('MANUFACTURING', batchNo, user, reason);
+      if (this.googleSheetsService.syncRawMaterialStock) {
+        await this.googleSheetsService.syncRawMaterialStock(this.fifoEngine.getMaterialBalances());
+      }
 
       return deleted;
     } finally {
@@ -409,6 +415,9 @@ export class DataStore {
 
       // Write through to Google Sheets
       await this.googleSheetsService.writeRecord('PURCHASES', normalizedPurchase, user, reason);
+      if (this.googleSheetsService.syncRawMaterialStock) {
+        await this.googleSheetsService.syncRawMaterialStock(this.fifoEngine.getMaterialBalances());
+      }
 
       return normalizedPurchase;
     } finally {
@@ -443,6 +452,9 @@ export class DataStore {
 
       // Write-through delete to Google Sheets
       await this.googleSheetsService.deleteRecord('PURCHASES', purchaseId, user, reason);
+      if (this.googleSheetsService.syncRawMaterialStock) {
+        await this.googleSheetsService.syncRawMaterialStock(this.fifoEngine.getMaterialBalances());
+      }
 
       return deleted;
     } finally {

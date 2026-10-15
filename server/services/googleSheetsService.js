@@ -525,6 +525,36 @@ export class GoogleSheetsService {
   }
 
   /**
+   * Synchronize live calculated raw material balances into Google Sheet RAW MATERIAL tab
+   */
+  async syncRawMaterialStock(materialBalances) {
+    if (this.mode !== 'google_api' || !this.sheetsClient) return;
+    try {
+      const res = await this.sheetsClient.spreadsheets.values.get({
+        spreadsheetId: SPREADSHEET_ID,
+        range: "'RAW MATERIAL '!B9:H22"
+      });
+      const rows = res.data.values || [];
+      const updatedColE = [];
+      for (const row of rows) {
+        const matId = String(row[0]).trim();
+        const bal = materialBalances[matId];
+        updatedColE.push([bal ? bal.currentStock : (row[3] || 0)]);
+      }
+      if (updatedColE.length > 0) {
+        await this.sheetsClient.spreadsheets.values.update({
+          spreadsheetId: SPREADSHEET_ID,
+          range: "'RAW MATERIAL '!E9:E22",
+          valueInputOption: 'USER_ENTERED',
+          requestBody: { values: updatedColE }
+        });
+      }
+    } catch (err) {
+      console.warn('[GoogleSheetsService] Could not sync RAW MATERIAL stock to sheet:', err.message);
+    }
+  }
+
+  /**
    * Format entity into pure sheet row array (aligned to startCol)
    */
   formatRecordToRow(sheetType, rec) {
