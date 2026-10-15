@@ -16,7 +16,7 @@ export const BIG_BAG_COST = 10.0;
 export const HOME_STATE = 'MAHARASHTRA';
 
 const RESTOCKED_RETURNS_FILE = path.resolve('data', 'restocked_returns.json');
-const DEFAULT_RESTOCKED = ['1343', '1347', '1356', '1357', '1359', '1391', '1396', '1405'];
+const DEFAULT_RESTOCKED = ['1347', '1356', '1357', '1359', '1391', '1396', '1405'];
 
 function loadRestockedReturns() {
   try {
@@ -301,7 +301,7 @@ export class SalesEngine {
   /**
    * Toggle restock status of a returned order
    */
-  toggleReturnRestock(orderId, auditTrailCallback) {
+  toggleReturnRestock(orderId, auditTrailCallback, persist = true) {
     const order = this.orders.find(o => o.orderId === orderId);
     if (!order) throw new Error(`Order ${orderId} not found`);
     if (order.status !== 'RETURNED') throw new Error(`Order ${orderId} is not in RETURNED status`);
@@ -313,7 +313,9 @@ export class SalesEngine {
     } else {
       this.restockedSet.delete(idClean);
     }
-    saveRestockedReturns(this.restockedSet);
+    if (persist) {
+      saveRestockedReturns(this.restockedSet);
+    }
 
     if (auditTrailCallback) {
       auditTrailCallback({
@@ -330,7 +332,7 @@ export class SalesEngine {
   /**
    * Owner approves returned item to be restocked
    */
-  approveReturnRestock(orderId, auditTrailCallback) {
+  approveReturnRestock(orderId, auditTrailCallback, persist = true) {
     const order = this.orders.find(o => o.orderId === orderId);
     if (!order) throw new Error(`Order ${orderId} not found`);
     if (order.status !== 'RETURNED') throw new Error(`Order ${orderId} is not in RETURNED status`);
@@ -338,7 +340,9 @@ export class SalesEngine {
     order.returnApproved = true;
     const idClean = String(orderId).replace('#', '').trim();
     this.restockedSet.add(idClean);
-    saveRestockedReturns(this.restockedSet);
+    if (persist) {
+      saveRestockedReturns(this.restockedSet);
+    }
 
     if (auditTrailCallback) {
       auditTrailCallback({

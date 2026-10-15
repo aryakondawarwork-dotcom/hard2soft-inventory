@@ -84,6 +84,12 @@ await runAsyncTest('1: Reading actual Google Sheet records from verified snapsho
 await runAsyncTest('2: Creating and editing records and verifying write', async () => {
   const ds = new DataStore();
   await ds.initialize();
+  // Mock writeRecord so automated test does not write test records to production Google Sheet
+  let lastWritten = null;
+  ds.googleSheetsService.writeRecord = async (type, record) => {
+    lastWritten = { type, record };
+    return { success: true };
+  };
   const owner = { id: 'owner', role: 'owner' };
 
   const testOrder = {
@@ -105,6 +111,7 @@ await runAsyncTest('2: Creating and editing records and verifying write', async 
   const saved = await ds.saveSalesOrder(owner, testOrder, 'Initial test create');
   assert.strictEqual(saved.orderId, '#TEST-999');
   assert.strictEqual(saved.taxableAmount, 3134.75); // 3699 / 1.18
+  assert.strictEqual(lastWritten.type.toLowerCase(), 'sales');
 
   // Edit record
   testOrder.totalAmount = 4000;
@@ -163,6 +170,8 @@ await runAsyncTest('5: Backend permission enforcement (Owner vs Employee)', asyn
 await runAsyncTest('6: Duplicate submission prevention', async () => {
   const ds = new DataStore();
   await ds.initialize();
+  // Mock writeRecord so automated test does not write test records to production Google Sheet
+  ds.googleSheetsService.writeRecord = async () => ({ success: true });
   const owner = { id: 'owner', role: 'owner' };
 
   const batch = {
@@ -388,7 +397,9 @@ runTest('17: Cancellation before dispatch never deducts stock', () => {
 
 // 18. Returns, inspection and approved stock restoration
 runTest('18: Returns enter inspection quarantine and restore stock only upon approval', () => {
-  const sales = new SalesEngine([
+  const sales = new SalesEngine([]);
+  sales.restockedSet = new Set();
+  sales.setData([
     { orderId: 'O-RET', qty: 2, dispatched: 'YES', status: 'RETURNED' }
   ]);
   let movements = sales.getFinishedGoodsMovements();
@@ -397,7 +408,7 @@ runTest('18: Returns enter inspection quarantine and restore stock only upon app
   assert.strictEqual(movements.approvedReturnsRestocked, 0);
 
   // Owner inspects and approves return
-  sales.approveReturnRestock('O-RET');
+  sales.approveReturnRestock('O-RET', null, false);
   movements = sales.getFinishedGoodsMovements();
   assert.strictEqual(movements.approvedReturnsRestocked, 2);
   assert.strictEqual(movements.netFinishedGoodsDeduction, 0);
