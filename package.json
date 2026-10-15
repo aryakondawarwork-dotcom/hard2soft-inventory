@@ -17,5 +17,8 @@
     "googleapis": "^185.0.0",
     "jsonwebtoken": "^9.0.3",
     "xlsx": "^0.18.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
