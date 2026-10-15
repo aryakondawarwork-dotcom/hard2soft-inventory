@@ -422,11 +422,57 @@ export class GoogleSheetsService {
 
     // In Google API mode
     if (this.mode === 'google_api' && this.sheetsClient) {
-      // Append row
       const rowValues = this.formatRecordToRow(sheetType, record);
-      const res = await this.sheetsClient.spreadsheets.values.append({
+
+      let startCol = 'D';
+      let idColLetter = 'E'; // BATCH NO. is col E
+      let recId = record.batchNo;
+
+      if (sheetType === 'SALES') {
+        startCol = 'D';
+        idColLetter = 'F'; // ORDER ID is col F
+        recId = record.orderId;
+      } else if (sheetType === 'PURCHASES') {
+        startCol = 'C';
+        idColLetter = 'D'; // PURCHASE ID is col D
+        recId = record.purchaseId;
+      }
+
+      // 1. Check existing rows to find if we should update an existing row or append
+      const existingDataRes = await this.sheetsClient.spreadsheets.values.get({
         spreadsheetId: SPREADSHEET_ID,
-        range: `'${sheetName}'!A:Z`,
+        range: `'${sheetName}'!${idColLetter}1:${idColLetter}500`
+      });
+      const idValues = existingDataRes.data.values || [];
+
+      let targetRowIndex = -1;
+      const cleanId = String(recId || '').trim().toUpperCase();
+
+      if (cleanId) {
+        for (let r = 0; r < idValues.length; r++) {
+          const val = idValues[r] && idValues[r][0] ? String(idValues[r][0]).trim().toUpperCase() : '';
+          if (val === cleanId) {
+            targetRowIndex = r + 1; // 1-indexed sheet row
+            break;
+          }
+        }
+      }
+
+      // If new, write to row right after the last non-empty row
+      if (targetRowIndex === -1) {
+        let lastNonEmptyRow = 6; // headers at row 6
+        for (let r = 0; r < idValues.length; r++) {
+          const val = idValues[r] && idValues[r][0] ? String(idValues[r][0]).trim() : '';
+          if (val) lastNonEmptyRow = r + 1;
+        }
+        targetRowIndex = lastNonEmptyRow + 1;
+      }
+
+      const targetRange = `'${sheetName}'!${startCol}${targetRowIndex}`;
+
+      await this.sheetsClient.spreadsheets.values.update({
+        spreadsheetId: SPREADSHEET_ID,
+        range: targetRange,
         valueInputOption: 'USER_ENTERED',
         requestBody: { values: [rowValues] }
       });
@@ -434,7 +480,7 @@ export class GoogleSheetsService {
       // Verify read-back
       const readBack = await this.sheetsClient.spreadsheets.values.get({
         spreadsheetId: SPREADSHEET_ID,
-        range: res.data.updates.updatedRange
+        range: targetRange
       });
 
       if (!readBack.data.values || readBack.data.values.length === 0) {
@@ -454,7 +500,7 @@ export class GoogleSheetsService {
       }
 
       this.lastSyncTime = new Date().toISOString();
-      return { success: true, updatedRange: res.data.updates.updatedRange, mode: 'google_api' };
+      return { success: true, updatedRange: targetRange, mode: 'google_api' };
     }
 
     // Local snapshot / resilient simulation mode
@@ -479,14 +525,11 @@ export class GoogleSheetsService {
   }
 
   /**
-   * Format entity into sheet row array
+   * Format entity into pure sheet row array (aligned to startCol)
    */
   formatRecordToRow(sheetType, rec) {
     if (sheetType === 'SALES') {
       return [
-        '',
-        '',
-        '',
         rec.orderNo || '',
         DateEngine.toDotFormat(rec.date),
         rec.orderId || '',
@@ -513,9 +556,6 @@ export class GoogleSheetsService {
       ];
     } else if (sheetType === 'MANUFACTURING') {
       const row = [
-        '',
-        '',
-        '',
         DateEngine.toDotFormat(rec.date),
         rec.batchNo || '',
         rec.productName || 'HARD2SOFT',
@@ -531,8 +571,6 @@ export class GoogleSheetsService {
       return row;
     } else if (sheetType === 'PURCHASES') {
       return [
-        '',
-        '',
         DateEngine.toDotFormat(rec.date),
         rec.purchaseId || '',
         rec.matId || '',
