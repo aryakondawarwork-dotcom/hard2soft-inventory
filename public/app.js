@@ -199,7 +199,7 @@ async function navigateTo(viewName, forceReload = false) {
     backups: 'Backups & Disaster Recovery'
   };
   const pageTitle = document.getElementById('pageTitle');
-  if (pageTitle) pageTitle.textContent = titles[viewName] || 'Hard2Soft Hub';
+  if (pageTitle) pageTitle.textContent = titles[viewName] || 'BABLI Hub';
 
   // Toggle period filter visibility - available for dashboard, analytics, manufacturing, and sales
   const periodContainer = document.getElementById('periodFilterContainer');

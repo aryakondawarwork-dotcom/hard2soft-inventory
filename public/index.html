@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hard2Soft — Inventory & Operations Management</title>
+  <title>BABLI — Hard2Soft Operations & Inventory</title>
+  <link rel="icon" type="image/png" href="/logo.png">
+  <link rel="apple-touch-icon" href="/logo.png">
   <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,13 +51,16 @@
   <!-- ================= SIDEBAR NAVIGATION ================= -->
   <aside class="w-64 bg-slate-900 text-slate-300 flex flex-col flex-shrink-0 border-r border-slate-800 select-none">
     <!-- Brand Header -->
-    <div class="h-16 flex items-center px-6 gap-3 border-b border-slate-800">
-      <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-blue-500/20">
-        H2S
+    <div class="h-16 flex items-center px-4 gap-3 border-b border-slate-800">
+      <div class="w-10 h-10 rounded-xl overflow-hidden bg-white p-0.5 flex items-center justify-center shadow-md shadow-blue-500/20 flex-shrink-0 border border-slate-700/60">
+        <img src="/logo.png" alt="Hard2Soft Logo" class="w-full h-full object-contain">
       </div>
-      <div>
-        <h1 class="text-base font-bold text-white tracking-tight leading-tight">HARD2SOFT</h1>
-        <p class="text-[11px] text-slate-400 font-mono tracking-wider">OPERATIONS HUB</p>
+      <div class="truncate">
+        <div class="flex items-center gap-1.5">
+          <h1 class="text-base font-extrabold text-white tracking-tight leading-tight">BABLI</h1>
+          <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 bg-blue-500/20 text-blue-400 rounded border border-blue-500/30">H2S</span>
+        </div>
+        <p class="text-[10px] text-slate-400 font-mono tracking-wider truncate">HARD2SOFT INVENTORY</p>
       </div>
     </div>
 
@@ -200,9 +205,17 @@
   <!-- 1. Account / Login Modal -->
   <div id="loginModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-100 overflow-hidden">
-      <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-800">Switch Account Role</h3>
-        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600">&times;</button>
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl overflow-hidden bg-white border border-slate-200 p-0.5 flex items-center justify-center flex-shrink-0 shadow-sm">
+            <img src="/logo.png" alt="Hard2Soft Logo" class="w-full h-full object-contain">
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-800 leading-tight">BABLI Operations Hub</h3>
+            <p class="text-[11px] text-slate-500">Hard2Soft Inventory & Financial Management</p>
+          </div>
+        </div>
+        <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600 text-lg">&times;</button>
       </div>
       <div class="p-6 space-y-4">
         <p class="text-xs text-slate-600">Select one of the initial verified accounts or login with custom credentials:</p>
