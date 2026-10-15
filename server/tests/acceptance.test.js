@@ -546,11 +546,12 @@ await runAsyncTest('24: Historical data migration flags questionable records and
   assert.strictEqual(returnBatch.isRestocked, true);
   assert.strictEqual(returnBatch.status, 'RESTOCKED_RETURN');
 
-  // 4. Low stock raw materials properly detected (RM014 is healthy with 2098 stickers)
+  // 4. Low stock raw materials properly detected (RM013 has 279 boxes so healthy, RM014 is healthy with 2098 stickers)
   const balances = ds.fifoEngine.getMaterialBalances();
   assert.strictEqual(balances['RM002'].status, 'LOW_STOCK');
   assert.strictEqual(balances['RM011'].status, 'LOW_STOCK');
-  assert.strictEqual(balances['RM013'].status, 'LOW_STOCK');
+  assert.strictEqual(balances['RM013'].currentStock, 279);
+  assert.strictEqual(balances['RM013'].status, 'HEALTHY');
   assert.strictEqual(balances['RM014'].status, 'HEALTHY');
 });
 

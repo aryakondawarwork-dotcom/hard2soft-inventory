@@ -680,4 +680,38 @@ export class GoogleSheetsService {
     this.lastSyncTime = new Date().toISOString();
     return { success: true, mode: this.mode };
   }
+
+  /**
+   * Update a specific raw material current stock in the RAW MATERIAL sheet
+   */
+  async updateRawMaterialStock(matId, newStock) {
+    if (this.mode === 'google_api' && this.sheetsClient) {
+      try {
+        const sheetName = SHEET_NAMES.RAW_MATERIAL;
+        // Fetch rows to find the exact row for matId
+        const res = await this.sheetsClient.spreadsheets.values.get({
+          spreadsheetId: SPREADSHEET_ID,
+          range: `'${sheetName}'!B1:E30`
+        });
+        const rows = res.data.values || [];
+        for (let r = 0; r < rows.length; r++) {
+          const row = rows[r];
+          if (row && row[0] && String(row[0]).trim().toUpperCase() === String(matId).trim().toUpperCase()) {
+            const sheetRow = r + 1; // 1-indexed
+            await this.sheetsClient.spreadsheets.values.update({
+              spreadsheetId: SPREADSHEET_ID,
+              range: `'${sheetName}'!E${sheetRow}`,
+              valueInputOption: 'USER_ENTERED',
+              requestBody: { values: [[String(newStock)]] }
+            });
+            console.log(`[GoogleSheetsService] Successfully updated ${matId} stock to ${newStock} in sheet row ${sheetRow}`);
+            break;
+          }
+        }
+      } catch (err) {
+        console.warn(`[GoogleSheetsService] Failed to update raw material ${matId} stock in sheet:`, err.message);
+      }
+    }
+  }
 }
+

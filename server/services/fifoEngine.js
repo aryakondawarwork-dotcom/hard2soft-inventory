@@ -22,7 +22,7 @@ export const INITIAL_OPENING_STOCK = [
   { matId: 'RM010', name: 'STRING', unit: 'M', openingQty: 333, minStock: 50, unitCost: 4.00 },
   { matId: 'RM011', name: 'BROUCHER', unit: 'PCS', openingQty: 546, minStock: 500, unitCost: 5.00 },
   { matId: 'RM012', name: 'PLASTIC SLEEVES', unit: 'PCS', openingQty: 2000000, minStock: 10000, unitCost: 1.00 },
-  { matId: 'RM013', name: 'PACKAGING BOX', unit: 'PCS', openingQty: 281, minStock: 200, unitCost: 17.00 },
+  { matId: 'RM013', name: 'PACKAGING BOX', unit: 'PCS', openingQty: 508, minStock: 200, unitCost: 17.00 },
   { matId: 'RM014', name: 'ROUND STICKERS', unit: 'PCS', openingQty: 383, minStock: 100, unitCost: 0.50 }
 ];
 

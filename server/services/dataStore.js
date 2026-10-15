@@ -162,6 +162,12 @@ export class DataStore {
       // Write through to Google Sheets if connected
       await this.googleSheetsService.writeRecord('MANUFACTURING', saved, user, reason);
 
+      // Automatically sync recalculated raw material stock (RM013) to Google Sheet RAW MATERIAL tab
+      const rmBalances = this.fifoEngine.getMaterialBalances();
+      if (rmBalances['RM013']) {
+        await this.googleSheetsService.updateRawMaterialStock('RM013', rmBalances['RM013'].currentStock);
+      }
+
       return saved;
     } finally {
       this.auditService.releaseLock();
@@ -183,6 +189,12 @@ export class DataStore {
 
       // Write-through delete to Google Sheets
       await this.googleSheetsService.deleteRecord('MANUFACTURING', batchNo, user, reason);
+
+      // Automatically sync recalculated raw material stock (RM013) to Google Sheet RAW MATERIAL tab
+      const rmBalances = this.fifoEngine.getMaterialBalances();
+      if (rmBalances['RM013']) {
+        await this.googleSheetsService.updateRawMaterialStock('RM013', rmBalances['RM013'].currentStock);
+      }
 
       return deleted;
     } finally {
