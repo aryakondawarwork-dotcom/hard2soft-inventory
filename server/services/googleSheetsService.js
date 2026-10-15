@@ -588,4 +588,96 @@ export class GoogleSheetsService {
     }
     return Object.values(rec);
   }
+
+  /**
+   * Delete an entity from Google Sheet by ID
+   */
+  async deleteRecord(sheetType, recordId, user = { id: 'system', role: 'owner' }, reason = '') {
+    const sheetName = SHEET_NAMES[sheetType];
+    if (!sheetName) {
+      throw new Error(`Unknown sheet type: ${sheetType}`);
+    }
+
+    if (this.mode === 'google_api' && this.sheetsClient) {
+      let idColLetter = 'E'; // BATCH NO. is col E
+      let sheetId = 777566351; // DAILY MANUFACTURING
+
+      if (sheetType === 'SALES') {
+        idColLetter = 'F'; // ORDER ID is col F
+        sheetId = 1063737294; // SALES AND DISPATCH
+      } else if (sheetType === 'PURCHASES') {
+        idColLetter = 'D'; // PURCHASE ID is col D
+        sheetId = 62488655; // PURCHASES
+      }
+
+      // 1. Fetch column to find row index
+      const existingDataRes = await this.sheetsClient.spreadsheets.values.get({
+        spreadsheetId: SPREADSHEET_ID,
+        range: `'${sheetName}'!${idColLetter}1:${idColLetter}500`
+      });
+      const idValues = existingDataRes.data.values || [];
+
+      let targetRowIndex = -1;
+      const cleanId = String(recordId || '').trim().toUpperCase();
+
+      if (cleanId) {
+        for (let r = 0; r < idValues.length; r++) {
+          const val = idValues[r] && idValues[r][0] ? String(idValues[r][0]).trim().toUpperCase() : '';
+          if (val === cleanId) {
+            targetRowIndex = r; // 0-indexed for deleteDimension
+            break;
+          }
+        }
+      }
+
+      if (targetRowIndex !== -1) {
+        await this.sheetsClient.spreadsheets.batchUpdate({
+          spreadsheetId: SPREADSHEET_ID,
+          requestBody: {
+            requests: [
+              {
+                deleteDimension: {
+                  range: {
+                    sheetId,
+                    dimension: 'ROWS',
+                    startIndex: targetRowIndex,
+                    endIndex: targetRowIndex + 1
+                  }
+                }
+              }
+            ]
+          }
+        });
+      }
+
+      if (this.auditService) {
+        this.auditService.record({
+          table: sheetName,
+          action: 'GOOGLE_SHEET_DELETE',
+          recordId,
+          userId: user.id,
+          userRole: user.role,
+          reason
+        });
+      }
+
+      this.lastSyncTime = new Date().toISOString();
+      return { success: true, mode: 'google_api' };
+    }
+
+    // Local snapshot / resilient simulation mode
+    if (this.auditService) {
+      this.auditService.record({
+        table: sheetName,
+        action: 'SNAPSHOT_RECORD_DELETE',
+        recordId,
+        userId: user.id,
+        userRole: user.role,
+        reason
+      });
+    }
+
+    this.lastSyncTime = new Date().toISOString();
+    return { success: true, mode: this.mode };
+  }
 }

@@ -180,6 +180,10 @@ export class DataStore {
         });
       });
       this.recalculate();
+
+      // Write-through delete to Google Sheets
+      await this.googleSheetsService.deleteRecord('MANUFACTURING', batchNo, user, reason);
+
       return deleted;
     } finally {
       this.auditService.releaseLock();
@@ -280,6 +284,10 @@ export class DataStore {
         });
       });
       this.recalculate();
+
+      // Write-through delete to Google Sheets
+      await this.googleSheetsService.deleteRecord('SALES', orderId, user, reason);
+
       return deleted;
     } finally {
       this.auditService.releaseLock();
@@ -429,6 +437,9 @@ export class DataStore {
 
       this.fifoEngine.setData(this.purchases, this.manufacturingEngine.batches);
       this.recalculate();
+
+      // Write-through delete to Google Sheets
+      await this.googleSheetsService.deleteRecord('PURCHASES', purchaseId, user, reason);
 
       return deleted;
     } finally {
