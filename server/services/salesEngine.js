@@ -16,7 +16,7 @@ export const BIG_BAG_COST = 10.0;
 export const HOME_STATE = 'MAHARASHTRA';
 
 const RESTOCKED_RETURNS_FILE = path.resolve('data', 'restocked_returns.json');
-const DEFAULT_RESTOCKED = ['1347', '1356', '1357', '1359', '1391', '1396', '1405'];
+const DEFAULT_RESTOCKED = ['1343', '1347', '1356', '1357', '1359', '1391', '1396', '1405'];
 
 function loadRestockedReturns() {
   try {
