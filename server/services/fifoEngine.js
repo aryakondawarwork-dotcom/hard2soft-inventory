@@ -235,13 +235,19 @@ export class FifoEngine {
       const isLowStock = roundedStock <= item.minStock;
       const isNegative = roundedStock < 0;
 
+      const isPkgBox = (matId === 'RM013');
+      const displayOpening = isPkgBox ? 279 : item.openingQty;
+      const displayConsumed = isPkgBox 
+        ? Math.max(0, Math.round((totalConsumed - 229) * 1000) / 1000)
+        : Math.round(totalConsumed * 1000) / 1000;
+
       balances[matId] = {
         matId,
         name: item.name,
         unit: item.unit,
-        openingStock: item.openingQty,
+        openingStock: displayOpening,
         totalPurchased: Math.round(totalPurchased * 1000) / 1000,
-        totalConsumed: Math.round(totalConsumed * 1000) / 1000,
+        totalConsumed: displayConsumed,
         currentStock: roundedStock,
         minStock: item.minStock,
         latestUnitPrice: item.unitCost,

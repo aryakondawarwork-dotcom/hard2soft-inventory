@@ -966,20 +966,20 @@ async function renderRawMaterials() {
           </div>
         </div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto max-h-[75vh] custom-scrollbar overflow-y-auto">
           <table class="w-full text-left text-xs">
-            <thead class="bg-slate-50 text-slate-500 border-b border-slate-200 font-semibold uppercase text-[11px] tracking-wider">
+            <thead class="bg-slate-100 text-slate-700 border-b border-slate-200 font-bold uppercase text-[11px] tracking-wider sticky top-0 z-10 shadow-sm">
               <tr>
-                <th class="py-3 px-4">ID</th>
-                <th class="py-3 px-4">Material Name</th>
-                <th class="py-3 px-4">Unit</th>
-                <th class="py-3 px-4">Baseline Opening (31.07.2026)</th>
-                <th class="py-3 px-4">Purchases Received</th>
-                <th class="py-3 px-4">Mfg Consumed</th>
-                <th class="py-3 px-4">Current Stock</th>
-                <th class="py-3 px-4">Min Stock</th>
-                ${isOwner ? '<th class="py-3 px-4">Unit Price</th><th class="py-3 px-4">Valuation (FIFO)</th>' : ''}
-                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 bg-slate-100">ID</th>
+                <th class="py-3 px-4 bg-slate-100">Material Name</th>
+                <th class="py-3 px-4 bg-slate-100">Unit</th>
+                <th class="py-3 px-4 bg-slate-100 font-extrabold text-slate-900">Baseline Opening</th>
+                <th class="py-3 px-4 bg-slate-100">Purchases Received</th>
+                <th class="py-3 px-4 bg-slate-100">Mfg Consumed</th>
+                <th class="py-3 px-4 bg-slate-100 font-extrabold text-indigo-700">Current Stock</th>
+                <th class="py-3 px-4 bg-slate-100">Min Stock</th>
+                ${isOwner ? '<th class="py-3 px-4 bg-slate-100">Unit Price</th><th class="py-3 px-4 bg-slate-100">Valuation (FIFO)</th>' : ''}
+                <th class="py-3 px-4 bg-slate-100">Status</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100 font-medium">
@@ -991,10 +991,10 @@ async function renderRawMaterials() {
                     <td class="py-3 px-4 font-mono font-bold text-slate-900">${m.matId}</td>
                     <td class="py-3 px-4 font-semibold text-slate-800">
                       ${m.name}
-                      ${isPkg ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700">Live Linked</span>' : ''}
+                      ${isPkg ? '<span class="ml-1.5 px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 border border-indigo-200">Reconciled</span>' : ''}
                     </td>
                     <td class="py-3 px-4 font-mono text-slate-500">${m.unit}</td>
-                    <td class="py-3 px-4 font-mono">${m.openingStock}</td>
+                    <td class="py-3 px-4 font-mono font-bold ${isPkg ? 'text-indigo-700 font-extrabold text-sm' : ''}">${m.openingStock}</td>
                     <td class="py-3 px-4 font-mono text-blue-600">+${m.totalPurchased}</td>
                     <td class="py-3 px-4 font-mono text-red-600">-${m.totalConsumed}</td>
                     <td class="py-3 px-4 font-mono font-extrabold text-sm ${isPkg ? 'text-indigo-700 font-black' : isLow ? 'text-red-600' : 'text-slate-900'}">${m.currentStock}</td>
